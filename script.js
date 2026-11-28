@@ -6,7 +6,8 @@
   // Theme
   const themeToggle = document.querySelector(".theme-toggle");
   const themeLabel = document.querySelector(".theme-label");
-  const savedTheme = localStorage.getItem("nomaan-theme");
+  let savedTheme;
+  try { savedTheme = localStorage.getItem("nomaan-theme"); } catch {}
   const preferredTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   const initialTheme = savedTheme || preferredTheme;
   html.dataset.theme = initialTheme;
@@ -14,7 +15,7 @@
 
   themeToggle?.addEventListener("click", () => {
     html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
-    localStorage.setItem("nomaan-theme", html.dataset.theme);
+    try { localStorage.setItem("nomaan-theme", html.dataset.theme); } catch {}
     updateThemeLabel();
   });
 
@@ -32,6 +33,7 @@
     body.classList.remove("menu-open");
     mobileMenu?.classList.remove("is-open");
     mobileMenu?.setAttribute("aria-hidden", "true");
+    if (mobileMenu) mobileMenu.inert = true;
     menuToggle?.setAttribute("aria-expanded", "false");
   }
 
@@ -40,9 +42,13 @@
     mobileMenu.classList.toggle("is-open", open);
     body.classList.toggle("menu-open", open);
     mobileMenu.setAttribute("aria-hidden", String(!open));
+    mobileMenu.inert = !open;
     menuToggle.setAttribute("aria-expanded", String(open));
   });
+  if (mobileMenu) mobileMenu.inert = true;
   mobileLinks.forEach(link => link.addEventListener("click", closeMenu));
+
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
 
   // Header state
   const header = document.querySelector(".site-header");
@@ -175,7 +181,7 @@
       });
     });
 
-    gsap.utils.toArray(".published-project, .roadmap-card").forEach((card, index) => {
+    gsap.utils.toArray(".published-project:not(.catalog-card), .roadmap-card").forEach((card, index) => {
       gsap.from(card, {
         scrollTrigger: { trigger: card, start: "top 90%" },
         y: 38,
@@ -230,19 +236,4 @@
   }
 
   document.getElementById("year").textContent = new Date().getFullYear();
-})();
-
-(() => {
-  const ordanis = document.createElement("script");
-  ordanis.src = "ordanis-project.js?v=20260805-1";
-  ordanis.async = false;
-
-  ordanis.addEventListener("load", () => {
-    const enhancements = document.createElement("script");
-    enhancements.src = "portfolio-enhancements.js?v=20261101-2";
-    enhancements.async = false;
-    document.body.appendChild(enhancements);
-  });
-
-  document.body.appendChild(ordanis);
 })();

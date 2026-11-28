@@ -86,7 +86,7 @@
       link.target = "_blank";
       link.rel = "noreferrer";
       link.dataset.mobileCv = "true";
-      link.textContent = "CV ↗";
+      link.textContent = "CV";
       const contactLink = mobileMenu.querySelector('a[href="#contact"]');
       mobileMenu.insertBefore(link, contactLink || null);
       link.addEventListener("click", closeMobileMenu);
@@ -112,7 +112,7 @@
       mobileLink.href = LINKEDIN_URL;
       mobileLink.target = "_blank";
       mobileLink.rel = "noreferrer";
-      mobileLink.textContent = "LinkedIn ↗";
+      mobileLink.textContent = "LinkedIn";
       const contactLink = mobileMenu.querySelector('a[href="#contact"]');
       mobileMenu.insertBefore(mobileLink, contactLink || null);
       mobileLink.addEventListener("click", closeMobileMenu);
@@ -188,7 +188,7 @@
         <div class="timeline-date">2026</div>
         <div class="timeline-content">
           <h3>Politecnico di Milano</h3>
-          <p>Erasmus italiano exchange at Italy's top-ranked university in the QS World University Rankings 2027, with coursework spanning artificial intelligence, databases and remote sensing.</p>
+          <p>Erasmus italiano exchange, with coursework spanning artificial intelligence, databases and remote sensing.</p>
         </div>
         <div class="timeline-tag">Erasmus italiano</div>
       </article>
@@ -258,7 +258,7 @@
           <h3>Synapse HEA<br>Phase 2 documentation</h3>
           <p>My consolidated D1, D2 and D3 planning and design record for the independent Java full-stack rebuild - covering requirements, use cases, architecture, security, database design, APIs, testing, CI/CD and deployment.</p>
           <div class="credential-actions">
-            <a class="button button-primary" href="${SYNAPSE_DOCUMENTATION_URL}" target="_blank" rel="noreferrer">Open documentation ↗</a>
+            <a class="button button-primary" href="${SYNAPSE_DOCUMENTATION_URL}" target="_blank" rel="noreferrer">Open documentation</a>
             <a class="button button-secondary" href="${SYNAPSE_DOCUMENTATION_URL}" download="Synapse_HEA_Phase_2_Engineering_Documentation.pdf">Download PDF</a>
           </div>
         </article>
@@ -268,7 +268,7 @@
           <h3>General CV</h3>
           <p>Education, technical skills, selected software projects, international experience and student leadership.</p>
           <div class="credential-actions">
-            <a class="button button-primary" href="${RESUME_URL}" target="_blank" rel="noreferrer">Open CV ↗</a>
+            <a class="button button-primary" href="${RESUME_URL}" target="_blank" rel="noreferrer">Open CV</a>
             <a class="button button-secondary" href="${RESUME_URL}" download="Nomaan_Munshi_CV.pdf">Download PDF</a>
           </div>
         </article>
@@ -278,7 +278,7 @@
           <h3>Grupa Krotoski recommendation</h3>
           <p>Signed recommendation from Sylwia Mikołajczyk, Director of Human Resources at Grupa Krotoski, following the international ESG venture challenge.</p>
           <div class="credential-actions">
-            <a class="button button-primary" href="${RECOMMENDATION_URL}" target="_blank" rel="noreferrer">Open recommendation ↗</a>
+            <a class="button button-primary" href="${RECOMMENDATION_URL}" target="_blank" rel="noreferrer">Open recommendation</a>
             <a class="button button-secondary" href="${RECOMMENDATION_URL}" download="Grupa_Krotoski_Recommendation.pdf">Download PDF</a>
           </div>
         </article>
@@ -296,7 +296,7 @@
       const title = item.querySelector("h3")?.textContent.toLowerCase() || "";
       return title.includes("synapse") || title.includes("healthcore") || title.includes("healthcare system");
     });
-    if (!card) return;
+    if (!card || card.classList.contains("catalog-card")) return;
 
     card.querySelectorAll("[data-synapse-documentation-link]").forEach(item => item.remove());
 
@@ -306,7 +306,7 @@
     link.target = "_blank";
     link.rel = "noreferrer";
     link.dataset.synapseDocumentationLink = "true";
-    link.textContent = "View Phase 2 planning & design ↗";
+    link.textContent = "View Phase 2 planning & design";
 
     const tech = card.querySelector(".project-tech");
     tech?.after(link);
@@ -316,7 +316,7 @@
     const card = Array.from(document.querySelectorAll(".published-project")).find(item =>
       item.querySelector("h3")?.textContent.includes("Krotoski")
     );
-    if (!card) return;
+    if (!card || card.classList.contains("catalog-card")) return;
 
     card.querySelectorAll("[data-recommendation-project-link]").forEach(item => item.remove());
 
@@ -326,14 +326,14 @@
     link.target = "_blank";
     link.rel = "noreferrer";
     link.dataset.recommendationProjectLink = "true";
-    link.textContent = "Open recommendation ↗";
+    link.textContent = "Open recommendation";
 
     const tech = card.querySelector(".project-tech");
     tech?.after(link);
   }
 
   function enhanceProjectCards() {
-    document.querySelectorAll(".published-project").forEach(card => {
+    document.querySelectorAll(".published-project:not(.catalog-card)").forEach(card => {
       const repositoryLink = Array.from(card.querySelectorAll("a[href]")).find(link =>
         link.href.includes("github.com")
       );
@@ -444,6 +444,8 @@
   }
 
   function closeMobileMenu() {
+    const menu = document.querySelector(".mobile-menu");
+    if (menu) menu.inert = true;
     const mobileMenu = document.querySelector(".mobile-menu");
     document.body.classList.remove("menu-open");
     mobileMenu?.classList.remove("is-open");

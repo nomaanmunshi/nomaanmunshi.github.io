@@ -4,7 +4,7 @@
   const protectedContent = [
     '.hero-copy', '.hero-visual', '.section-heading', '.about-main',
     '.fact-card', '.coursework-card', '.beyond-university',
-    '.project-subhead', '.published-project', '.roadmap-head',
+    '.project-subhead', '.project-toolbar', '.catalog-footer', '.engineering-lab', '.github-activity', '.published-project', '.roadmap-head',
     '.roadmap-card', '.timeline', '.contact-panel'
   ].join(',');
   const records = new Map();

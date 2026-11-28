@@ -20,25 +20,8 @@
   waitForPortfolioReady();
 
   function waitForPortfolioReady() {
-    const startedAt = performance.now();
-
-    const check = () => {
-      const projectsReady = document.querySelector('.published-project[data-project="ordanis"]');
-      const enhancementsReady = document.querySelector("#credentials");
-
-      if ((projectsReady && enhancementsReady) || performance.now() - startedAt > 2400) {
-        initUpgrade();
-        return;
-      }
-
-      window.setTimeout(check, 40);
-    };
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", check, { once: true });
-    } else {
-      check();
-    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initUpgrade, { once: true });
+    else initUpgrade();
   }
 
   function initUpgrade() {
@@ -48,7 +31,7 @@
     updateCoursework();
     addBeyondUniversity();
     addSystemMotifs();
-    enhancePublishedProjects();
+    // Project catalog owns its accessible details and filtering.
     enhanceRoadmap();
     bindMotifPointer();
 
