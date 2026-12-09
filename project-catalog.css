@@ -59,3 +59,9 @@ input::placeholder { color: var(--muted); }
 #activity-list a:hover { color: var(--accent-soft); }
 @media (max-width: 760px) { .catalog-grid, .engineering-lab { grid-template-columns: 1fr; } .catalog-card.published-project { min-height: 0; } .project-toolbar { align-items: stretch; } .project-search { flex-basis: 100%; } #activity-list a { grid-template-columns: 1fr; gap: 6px; } .project-subhead { gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .catalog-card.published-project:hover { translate: none; } }
+
+.catalog-links .project-demo-link { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: var(--black); font-weight: 600; }
+.catalog-links .project-demo-link:hover { background: var(--accent-soft); color: var(--black); }
+.catalog-card.published-project .project-demo-note { font-size: .875rem; color: var(--muted); margin: 0; }
+.catalog-card.published-project .project-evidence { margin: 0; font-size: .9375rem; }
+.project-evidence a { text-decoration: underline; text-underline-offset: 4px; }

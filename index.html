@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Nomaan Munshi | Information and Communications Engineering student at the University of Trento, focused on software engineering and backend development." />
+  <meta name="description" content="Nomaan Munshi | Computer, Communications and Electronic Engineering student at the University of Trento, focused on software engineering and backend development." />
   <meta name="theme-color" content="#0a0b09" />
   <title>Nomaan Munshi | Software Engineering Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="portfolio-upgrade.css?v=20260817-1" />
   <link rel="stylesheet" href="portfolio-routine.css?v=20261101-2" />
   <link rel="stylesheet" href="portfolio-lines.css?v=20261129" />
-  <link rel="stylesheet" href="project-catalog.css?v=20261129" />
+  <link rel="stylesheet" href="project-catalog.css?v=20261209" />
 </head>
 <body>
   <a class="skip-link" href="#projects">Skip to projects</a>
@@ -68,8 +68,8 @@
         </h1>
 
         <p class="hero-intro reveal">
-          I’m Nomaan, pursuing a <strong>Bachelor’s degree in Information and Communications Engineering</strong>
-          at the University of Trento. I build Java backend applications and C++ systems projects.
+          I’m Nomaan, a final-year <strong>Computer, Communications and Electronic Engineering</strong>
+          student at the University of Trento. I build C++ and Java software with a focus on testing, fault handling and backend development. My core coursework is complete; my compulsory internship and thesis remain.
           Alongside my software projects, I’m exploring embedded systems and electronics,
           and building foundations in artificial intelligence and machine learning.
         </p>
@@ -79,7 +79,7 @@
             Explore my work
 
           </a>
-          <a class="button button-secondary magnetic" href="mailto:nomaanmunshii@gmail.com">
+          <a class="button button-secondary magnetic" href="mailto:mohammad.munshi@studenti.unitn.it">
             Let’s talk
           </a>
         </div>
@@ -169,8 +169,8 @@
 
         <article class="fact-card spotlight-card reveal-card">
           <span class="fact-label">Degree</span>
-          <strong>Bachelor’s in Information and Communications Engineering</strong>
-          <span>University of Trento · Italy</span>
+          <strong>Bachelor’s in Computer, Communications and Electronic Engineering</strong>
+          <span>University of Trento · Sep 2024 – Sep 2027 (expected)</span>
         </article>
 
         <article class="fact-card spotlight-card reveal-card">
@@ -196,7 +196,7 @@
           <h2>Academic foundations<br><em>behind the code.</em></h2>
         </div>
         <p class="section-aside">
-          Relevant university subjects presented without grades or credit totals.
+          Core coursework complete; compulsory internship and thesis remaining.
         </p>
       </div>
 
@@ -324,26 +324,33 @@
  <div class="project-card-top"><span>Distributed systems</span><span class="repo-status">Independent project</span></div>
  <h3>Ordanis</h3><p class="project-description">Coordinates multi-step jobs, keeps their progress in a database, and recovers work when a worker disappears.</p>
  <div class="project-tech"><span>Java 21</span><span>Spring Boot</span><span>gRPC</span><span>PostgreSQL</span><span>React</span></div>
+ <p class="project-evidence"><a href="https://github.com/nomaanmunshi/ordanis/tree/main/ordanis-engine/src/test" target="_blank" rel="noreferrer">7 JUnit tests for dependency validation, parallel execution groups and task-state changes.</a></p>
  <details class="project-details"><summary>What I built</summary><ul><li>Dependency-graph validation and parallel task scheduling.</li><li>Task leases, heartbeats, retries and cancellation.</li><li>Java worker SDK and React operations console.</li></ul><p class="project-boundary">Authentication, tenant isolation and scheduled execution are still planned.</p></details>
- <div class="catalog-links"><a href="https://github.com/nomaanmunshi/ordanis" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/ordanis/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="https://nomaanmunshi.github.io/ordanis/" target="_blank" rel="noreferrer">Web showcase</a><a href="assets/evidence/Noman_Munshi_CV_Test_Evidence.zip" download aria-label="Download Ordanis test evidence (ZIP, shared three-project archive)" title="Saved reports for Ordanis, AxialTrace and VoltCache — 29 November 2026">Test evidence (ZIP)</a></div>
+ <p class="project-demo-note">Web showcase and interactive workflow illustration.</p>
+ <div class="catalog-links"><a class="project-demo-link" href="https://nomaanmunshi.github.io/ordanis/" target="_blank" rel="noopener noreferrer" aria-label="Open ordanis live demo">Live demo ↗</a><a href="https://github.com/nomaanmunshi/ordanis" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/ordanis/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/evidence/Noman_Munshi_CV_Test_Evidence.zip" download aria-label="Download Ordanis test evidence (ZIP, shared three-project archive)" title="Saved reports for Ordanis, AxialTrace and VoltCache — 29 November 2026">Test evidence (ZIP)</a></div>
  </article><article class="published-project catalog-card spotlight-card" data-project="AxialTrace" data-languages="C++" data-kind="project">
  <div class="project-card-top"><span>Robotics simulation</span><span class="repo-status">Independent project</span></div>
  <h3>AxialTrace</h3><p class="project-description">Moves a virtual robotic axis, introduces mechanical or sensor faults, and checks whether the controller requests a stop on time.</p>
  <div class="project-tech"><span>C++17</span><span>CMake</span><span>GoogleTest</span><span>CSV replay</span></div>
+ <p class="project-evidence"><a href="https://github.com/nomaanmunshi/AxialTrace/blob/main/docs/validation.md" target="_blank" rel="noreferrer">35 automated checks · 256 injected-fault runs · 18,020 normal-motion configurations without false fault stops.</a></p>
  <details class="project-details"><summary>What I built</summary><ul><li>Fixed-tick simulation with repeatable CSV traces.</li><li>Mechanical jam and frozen-encoder scenarios.</li><li>Independent replay verifier and regression fixtures.</li></ul><p class="project-boundary">Software simulation; no physical robot or safety certification.</p></details>
- <div class="catalog-links"><a href="https://github.com/nomaanmunshi/AxialTrace" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/AxialTrace/blob/main/docs/validation.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/evidence/Noman_Munshi_CV_Test_Evidence.zip" download aria-label="Download AxialTrace test evidence (ZIP, shared three-project archive)" title="Saved reports for Ordanis, AxialTrace and VoltCache — 29 November 2026">Test evidence (ZIP)</a></div>
+ <p class="project-demo-note">Browser replay of recorded C++ runs, with playback, tick inspection and CSV downloads.</p>
+ <div class="catalog-links"><a class="project-demo-link" href="https://nomaanmunshi.github.io/AxialTrace/" target="_blank" rel="noopener noreferrer" aria-label="Open AxialTrace live demo">Live demo ↗</a><a href="https://github.com/nomaanmunshi/AxialTrace" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/AxialTrace/blob/main/docs/validation.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/evidence/Noman_Munshi_CV_Test_Evidence.zip" download aria-label="Download AxialTrace test evidence (ZIP, shared three-project archive)" title="Saved reports for Ordanis, AxialTrace and VoltCache — 29 November 2026">Test evidence (ZIP)</a></div>
  </article><article class="published-project catalog-card spotlight-card" data-project="VoltCache" data-languages="C++ Python" data-kind="project">
  <div class="project-card-top"><span>Networking &amp; storage</span><span class="repo-status">Independent project</span></div>
  <h3>VoltCache</h3><p class="project-description">A networked cache with expiration and LRU eviction, demonstrated through a URL shortener that falls back to SQLite.</p>
  <div class="project-tech"><span>C++17</span><span>Asio</span><span>Python</span><span>SQLite</span><span>CMake</span></div>
+ <p class="project-evidence"><a href="https://github.com/nomaanmunshi/VoltCache/blob/main/docs/benchmark-sample.json" target="_blank" rel="noreferrer">63 unit checks + 11 integration tests. Local benchmark: 8,000 GETs, 4 persistent clients, 128-byte values, zero errors.</a></p>
  <details class="project-details"><summary>What I built</summary><ul><li>TCP server, framed protocol and interactive CLI.</li><li>Bounded queues, request limits and cache statistics.</li><li>Cache-aside URL resolution with persistent SQLite storage.</li></ul><p class="project-boundary">A small cache implementation, with a single event-loop owner; not a Redis replacement.</p></details>
- <div class="catalog-links"><a href="https://github.com/nomaanmunshi/VoltCache" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/VoltCache/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/evidence/Noman_Munshi_CV_Test_Evidence.zip" download aria-label="Download VoltCache test evidence (ZIP, shared three-project archive)" title="Saved reports for Ordanis, AxialTrace and VoltCache — 29 November 2026">Test evidence (ZIP)</a></div>
+ <p class="project-demo-note">Interactive JavaScript simulation of cache hits, expiration, LRU eviction and fallback.</p>
+ <div class="catalog-links"><a class="project-demo-link" href="https://nomaanmunshi.github.io/VoltCache/" target="_blank" rel="noopener noreferrer" aria-label="Open VoltCache live demo">Live demo ↗</a><a href="https://github.com/nomaanmunshi/VoltCache" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/VoltCache/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/evidence/Noman_Munshi_CV_Test_Evidence.zip" download aria-label="Download VoltCache test evidence (ZIP, shared three-project archive)" title="Saved reports for Ordanis, AxialTrace and VoltCache — 29 November 2026">Test evidence (ZIP)</a></div>
  </article><article class="published-project catalog-card spotlight-card" data-project="synapse-hea-healthcare-system" data-languages="Java TypeScript" data-kind="project">
  <div class="project-card-top"><span>Healthcare workflows</span><span class="repo-status">Independent rebuild</span></div>
  <h3>Synapse HEA</h3><p class="project-description">A hospital-management application with patient, doctor and administrator workflows, appointments, prescriptions and billing.</p>
  <div class="project-tech"><span>Java 21</span><span>Spring Boot</span><span>React</span><span>MySQL</span><span>Redis</span></div>
  <details class="project-details"><summary>What I built</summary><ul><li>Role-based access, JWT and rotating refresh tokens.</li><li>Transactional appointment handling and Flyway migrations.</li><li>PDF documents, audit records and SSE notifications.</li></ul><p class="project-boundary">Educational application using demo data, not a clinical product.</p></details>
- <div class="catalog-links"><a href="https://github.com/nomaanmunshi/synapse-hea-healthcare-system" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/synapse-hea-healthcare-system/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/Synapse_HEA_Phase_2_Engineering_Documentation.pdf" target="_blank" rel="noreferrer">Design PDF</a></div>
+ <p class="project-demo-note">Browser preview of the healthcare workflows using demo data.</p>
+ <div class="catalog-links"><a class="project-demo-link" href="https://nomaanmunshi.github.io/synapse-hea-healthcare-system/" target="_blank" rel="noopener noreferrer" aria-label="Open Synapse HEA live demo">Live demo ↗</a><a href="https://github.com/nomaanmunshi/synapse-hea-healthcare-system" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/synapse-hea-healthcare-system/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/Synapse_HEA_Phase_2_Engineering_Documentation.pdf" target="_blank" rel="noreferrer">Design PDF</a></div>
  </article><article class="published-project catalog-card spotlight-card" data-project="Methodra" data-languages="Kotlin Java" data-kind="project">
  <div class="project-card-top"><span>Android &amp; backend</span><span class="repo-status">Independent project</span></div>
  <h3>Methodra</h3><p class="project-description">An Android digital-wellbeing app that matches a goal and obstacle to a practical method, then records progress and review.</p>
@@ -394,7 +401,7 @@
             <div class="timeline-date">2024 - present</div>
             <div class="timeline-content">
               <h3>University of Trento</h3>
-              <p>Bachelor’s degree in Information and Communications Engineering.</p>
+              <p>BSc in Computer, Communications and Electronic Engineering. Core coursework complete; compulsory internship and thesis remaining. Expected graduation: September 2027. Merit scholarship: EUR 7,200/year and full tuition waiver.</p>
             </div>
             <div class="timeline-tag">Education</div>
           </article>
@@ -429,10 +436,10 @@
           reach me directly.
         </p>
         <div class="contact-actions">
-          <a class="button button-primary magnetic" href="mailto:nomaanmunshii@gmail.com">Email me</a>
+          <a class="button button-primary magnetic" href="mailto:mohammad.munshi@studenti.unitn.it">Email me</a>
           <a class="button button-secondary magnetic" href="https://github.com/nomaanmunshi" target="_blank" rel="noreferrer">GitHub</a>
         </div>
-        <div class="contact-email">nomaanmunshii@gmail.com</div>
+        <div class="contact-email">mohammad.munshi@studenti.unitn.it</div>
       </div>
     </section>
   </main>
@@ -447,8 +454,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="script.js?v=20261129"></script>
-  <script src="portfolio-enhancements.js?v=20261129"></script>
-  <script src="portfolio-upgrade.js?v=20261129"></script>
+  <script src="portfolio-enhancements.js?v=20261209"></script>
+  <script src="portfolio-upgrade.js?v=20261209"></script>
   <script src="portfolio-routine.js?v=20261101-1"></script>
   <script src="portfolio-lines.js?v=20261129"></script>
   <script src="project-catalog.js?v=20261129"></script>

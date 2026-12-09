@@ -2,7 +2,7 @@
   "use strict";
 
   const LINKEDIN_URL = "https://www.linkedin.com/in/nomaan-munshi-b92927333";
-  const RESUME_URL = "assets/Nomaan_Munshi_CV.pdf";
+  const RESUME_URL = "assets/Nomaan_Munshi_CV.pdf?v=20261209";
   const RECOMMENDATION_URL = "assets/Grupa_Krotoski_Recommendation.pdf";
   const SYNAPSE_DOCUMENTATION_URL = "assets/Synapse_HEA_Phase_2_Engineering_Documentation.pdf";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -176,16 +176,16 @@
 
     timeline.innerHTML = `
       <article class="timeline-item">
-        <div class="timeline-date">2024 - present</div>
+        <div class="timeline-date">Sep 2024 – Sep 2027 (expected)</div>
         <div class="timeline-content">
           <h3>University of Trento</h3>
-          <p>Bachelor's degree in Computer, Communications and Electronic Engineering, supported by a merit-based scholarship.</p>
+          <p>BSc in Computer, Communications and Electronic Engineering. Core coursework complete; compulsory internship and thesis remaining. Merit scholarship: EUR 7,200/year and full tuition waiver.</p>
         </div>
         <div class="timeline-tag">Education</div>
       </article>
 
       <article class="timeline-item">
-        <div class="timeline-date">2026</div>
+        <div class="timeline-date">Sep 2025 – Feb 2026</div>
         <div class="timeline-content">
           <h3>Politecnico di Milano</h3>
           <p>Erasmus italiano exchange, with coursework spanning artificial intelligence, databases and remote sensing.</p>
@@ -265,8 +265,8 @@
 
         <article class="credential-card spotlight-card">
           <span class="credential-label">Curriculum vitae</span>
-          <h3>General CV</h3>
-          <p>Education, technical skills, selected software projects, international experience and student leadership.</p>
+          <h3>Software engineering CV</h3>
+          <p>Final-year education, C++ and Java projects, test evidence, technical skills and languages. Updated December 2026.</p>
           <div class="credential-actions">
             <a class="button button-primary" href="${RESUME_URL}" target="_blank" rel="noreferrer">Open CV</a>
             <a class="button button-secondary" href="${RESUME_URL}" download="Nomaan_Munshi_CV.pdf">Download PDF</a>

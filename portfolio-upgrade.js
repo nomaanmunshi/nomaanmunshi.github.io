@@ -56,7 +56,7 @@
     if (kicker) kicker.textContent = "Selected coursework";
     if (heading) heading.innerHTML = "Engineering foundations<br><em>behind the work.</em>";
     if (aside) {
-      aside.textContent = "University coursework and selected upcoming subjects shaping my software-engineering foundation.";
+      aside.textContent = "Core coursework complete; compulsory internship and thesis remaining.";
     }
 
     const definitions = [
@@ -88,8 +88,8 @@
       },
       {
         meta: "03 · 2026/27",
-        title: "Coming next",
-        upcoming: true,
+        title: "Advanced computing",
+        upcoming: false,
         courses: [
           "Advanced Programming",
           "Embedded Software for the Internet of Things",
