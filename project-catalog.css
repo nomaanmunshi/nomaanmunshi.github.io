@@ -18,6 +18,7 @@ input::placeholder { color: var(--muted); }
 .catalog-card.published-project::before { border-radius: inherit; z-index: -1; }
 .catalog-card .project-card-top { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .875rem; letter-spacing: .025em; }
 .catalog-card .repo-status { font-size: .875rem; color: var(--muted); }
+.catalog-card .project-card-top > .project-rank { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 28px; padding: 2px 6px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--accent-soft); font-variant-numeric: tabular-nums; }
 .catalog-card.published-project h3 { margin: 6px 0 0; font-size: clamp(2.6rem, 4vw, 4rem); line-height: 1.05; overflow-wrap: anywhere; }
 .catalog-card.published-project p { font-size: 1rem; line-height: 1.65; }
 .catalog-card.published-project .project-tech { margin: 0; gap: 7px; }

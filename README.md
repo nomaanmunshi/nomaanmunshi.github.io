@@ -8,11 +8,27 @@ Project cards live directly in `index.html` so summaries and source links remain
 
 - A unique `data-project` containing the public repository name.
 - Space-separated `data-languages` using the matching filter names.
-- `data-kind="project"` for the six larger projects, or `data-kind="learning"` for the two guided exercises.
+- `data-kind="project"` for the seven larger projects, or `data-kind="learning"` for the two guided exercises.
 - A plain-language summary, actual technology stack, expandable implementation details and current limitations.
 - Source and documentation links verified against the repository tree.
 
 When adding a card, update the static filter badges and default result count. A project can match multiple language filters. Profile and portfolio repositories are not counted as engineering projects. Old inaccessible repositories and duplicate phases are excluded.
+
+The numbered portfolio order prioritises engineering depth, reproducible verification and completeness. It is an editorial presentation order, not an objective quality score. Filtering preserves this order and the original numbers.
+
+| Order | Project | Reason for placement |
+| --- | --- | --- |
+| 01 | TestScope | Developer tooling with coverage-based test selection, compiled integration checks, browser checks and a reproducible mutation experiment. The card states that selection overhead outweighed test-time savings on the small fixture. |
+| 02 | AxialTrace | Deterministic C++ simulation, independent replay verification and documented fault/boundary sweeps. |
+| 03 | VoltCache | C++ networking, protocol and cache design with process-level integration checks and a retained local benchmark. |
+| 04 | Ordanis | Workflow coordination, dependency validation and worker recovery, with narrower recorded verification than the systems projects above. |
+| 05 | Synapse HEA | Broad full-stack application with authentication, transactions, migrations and role-specific workflows. |
+| 06 | The Air Check | Interactive 3D student prototype with simulated telemetry and API checks. |
+| 07 | Methodra | Android and backend scope; published build notes leave full dependency-resolved build validation unconfirmed. |
+| 08 | TaskPilot AI | Small guided API-integration exercise. |
+| 09 | Product Sales Tracker | Small guided file-processing exercise. |
+
+TestScope's hosted dashboard displays exported measurements; running C++ tests requires a local toolchain. Evidence links point to its published check log and benchmark methodology. Its C++ filter membership reflects the GoogleTest fixture; the tooling itself is Python.
 
 `project-catalog.js` handles search, filtering, a finite user-started workflow illustration, reading progress and optional GitHub activity. Activity is fetched only when requested, uses the latest public commit from each larger repository, and displays a clear unavailable state on failure. No tokens or backend are required.
 
@@ -36,4 +52,4 @@ node --check portfolio-enhancements.js
 node --check portfolio-lines.js
 ```
 
-Browser verification covers all language groups, combined search and empty results, project disclosures, theme switching, workflow completion and fetching all six public commit records. Responsive rules cover a single-column layout below 760px. Reduced-motion preferences disable decorative motion and immediately complete the workflow illustration.
+Browser verification covers all language groups, combined search and empty results, project disclosures, theme switching, workflow completion and fetching public commit records. Activity includes all seven larger projects. Responsive rules cover a single-column layout below 760px. Reduced-motion preferences disable decorative motion and immediately complete the workflow illustration.
