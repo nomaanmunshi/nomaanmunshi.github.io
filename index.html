@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="portfolio-upgrade.css?v=20260817-1" />
   <link rel="stylesheet" href="portfolio-routine.css?v=20261101-2" />
   <link rel="stylesheet" href="portfolio-lines.css?v=20261129" />
-  <link rel="stylesheet" href="project-catalog.css?v=20261210" />
+  <link rel="stylesheet" href="project-catalog.css?v=20261212" />
 </head>
 <body>
   <a class="skip-link" href="#projects">Skip to projects</a>
@@ -395,6 +395,20 @@
  </article></div>
       <p id="project-empty" class="project-empty" hidden>No projects match this search. Try another term or choose All.</p>
       <div class="catalog-footer"><p>Seven larger builds, plus two guided Python exercises. Open a project’s details for implementation and current limits.</p><a href="https://github.com/nomaanmunshi?tab=repositories" target="_blank" rel="noreferrer">All GitHub repositories</a></div>
+      <aside id="commitproof" class="planned-project" aria-labelledby="commitproof-title">
+        <div class="planned-project-copy">
+          <p class="kicker">What’s next</p>
+          <h3 id="commitproof-title">CommitProof</h3>
+          <p>I’m planning a Go/Linux tool to test whether a database preserves committed transactions after controlled failures, starting with bbolt.</p>
+          <p class="planned-project-timing">A project I plan to build over the next few months.</p>
+        </div>
+        <div class="planned-project-scope">
+          <span class="planned-project-status">Planned project</span>
+          <h4>First milestone</h4>
+          <p>Run a small transaction workload, record commit acknowledgements, crash the database process, and check the recovered data against that history.</p>
+          <p class="planned-project-stack">Proposed stack · Go / Linux / bbolt</p>
+        </div>
+      </aside>
       <div class="engineering-lab" aria-labelledby="lab-title">
         <div class="lab-copy"><p class="kicker">Inside the engineering</p><h3 id="lab-title">When a worker<br><em>stops responding.</em></h3><p>Try the recovery idea behind Ordanis. A task’s temporary lease expires, then another worker retries it.</p><p class="lab-caption">Interactive browser illustration of the workflow; the Java backend is not running here.</p></div>
         <div class="lab-console"><div class="lab-console-head"><span>Workflow recovery</span><span>Illustration</span></div><ol class="lab-stages"><li data-stage="0">Task queued</li><li data-stage="1">Worker A receives lease</li><li data-stage="2">Worker A disconnects</li><li data-stage="3">Lease expires</li><li data-stage="4">Worker B retries</li><li data-stage="5">Task completes</li></ol><p class="lab-output" role="status" aria-live="polite">Ready. Run the scenario to follow the recovery.</p><button class="button button-secondary" id="run-recovery" type="button" disabled>Run recovery scenario</button></div>
@@ -478,4 +492,3 @@
   <script src="project-catalog.js?v=20261210"></script>
 </body>
 </html>
-
