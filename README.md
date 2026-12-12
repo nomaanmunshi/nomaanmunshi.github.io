@@ -1,55 +1,40 @@
 # Nomaan Munshi — portfolio
 
-Static portfolio served by GitHub Pages at https://nomaanmunshi.github.io/.
+Static portfolio published at https://nomaanmunshi.github.io/ through GitHub Pages from the repository root on main.
 
-## Updating projects
+## Source
 
-Project cards live directly in `index.html` so summaries and source links remain available without JavaScript or the GitHub API. Each card has:
+- index.html is the authoritative source for the hero, four project cards, skills, education, background and contact details.
+- styles.css contains all layout, typography, colour, focus and responsive rules.
+- No JavaScript, external fonts, animation libraries, package installation or build step is required.
+- Keep assets/Nomaan_Munshi_CV.pdf and assets/nomaan-profile.jpg; the HTML links to these existing assets.
 
-- A unique `data-project` containing the public repository name.
-- Space-separated `data-languages` using the matching filter names.
-- `data-kind="project"` for the seven larger projects, or `data-kind="learning"` for the two guided exercises.
-- A plain-language summary, actual technology stack, expandable implementation details and current limitations.
-- Source and documentation links verified against the repository tree.
+The header provides direct Projects, GitHub profile, CV, LinkedIn and Email links at all breakpoints. It remains sticky when scrolling. Interactive links have minimum 44px dimensions. The stylesheet version in index.html prevents an earlier cached stylesheet from being reused after this refactor.
 
-When adding a card, update the static filter badges and default result count. A project can match multiple language filters. Profile and portfolio repositories are not counted as engineering projects. Old inaccessible repositories and duplicate phases are excluded.
+## Selected work
 
-The numbered portfolio order prioritises engineering depth, reproducible verification and completeness. It is an editorial presentation order, not an objective quality score. Filtering preserves this order and the original numbers.
-
-| Order | Project | Reason for placement |
+| Order | Project | Evidence boundary |
 | --- | --- | --- |
-| 01 | TestScope | Developer tooling with coverage-based test selection, compiled integration checks, browser checks and a reproducible mutation experiment. The card states that selection overhead outweighed test-time savings on the small fixture. |
-| 02 | AxialTrace | Deterministic C++ simulation, independent replay verification and documented fault/boundary sweeps. |
-| 03 | VoltCache | C++ networking, protocol and cache design with process-level integration checks and a retained local benchmark. |
-| 04 | Ordanis | Workflow coordination, dependency validation and worker recovery, with narrower recorded verification than the systems projects above. |
-| 05 | Synapse HEA | Broad full-stack application with authentication, transactions, migrations and role-specific workflows. |
-| 06 | The Air Check | Interactive 3D student prototype with simulated telemetry and API checks. |
-| 07 | Methodra | Android and backend scope; published build notes leave full dependency-resolved build validation unconfirmed. |
-| 08 | TaskPilot AI | Small guided API-integration exercise. |
-| 09 | Product Sales Tracker | Small guided file-processing exercise. |
+| 1 | TestScope | One small mutation fixture. Retains the 57.31ms full-suite versus 155.88ms selection-plus-execution result and distinguishes 34 source test definitions from the older 33-backend/17-browser log. |
+| 2 | AxialTrace | 31 GoogleTest cases plus four conditional CTest integrations. Fault and normal-motion sweeps validate the software model, not physical hardware. |
+| 3 | VoltCache | Single event-loop ownership, bounded queues, monotonic expiry and SQLite fallback. Reported tail latency is a short shared-host loopback sample; O(n) expiry/capacity sweeps remain disclosed. |
+| 4 | Ordanis | PostgreSQL/gRPC workflow prototype. The visible draft marker records unresolved lease-expiry validation and failed inspected engine CI. |
 
-TestScope's hosted dashboard displays exported measurements; running C++ tests requires a local toolchain. Evidence links point to its published check log and benchmark methodology. Its C++ filter membership reflects the GoogleTest fixture; the tooling itself is Python.
+Do not remove the Ordanis draft marker until its lease checks and backend CI have passing evidence. Portfolio edits do not fix those backend issues.
 
-`project-catalog.js` handles search, filtering, a finite user-started workflow illustration, reading progress and optional GitHub activity. Activity is fetched only when requested, uses the latest public commit from each larger repository, and displays a clear unavailable state on failure. No tokens or backend are required.
+## Updating evidence
 
-## Visual layers
-
-The original colours, portrait, routine character, typography, smooth scrolling and circuit motifs are retained. `project-catalog.css` adds responsive catalog and illustration styles. `portfolio-enhancements.js` retains the CV, recommendation, documents and journey sections. `portfolio-upgrade.js` owns the background motifs and coursework presentation. `portfolio-lines.js` keeps those motifs clear of foreground content.
-
-External animation libraries are optional; core project content does not depend on them. The existing PDF assets are retained as supplied, not regenerated by the catalog update.
+Keep quantitative claims tied to reproducible repository evidence. Test definitions are not passing-test results. Date recorded runs and retain workload, environment and known limits. The current text records the inspection on 12 December 2026.
 
 ## Local review
 
-Serve the repository with a static HTTP server and open `index.html`. No package installation or build is needed.
-
-JavaScript syntax checks:
+Serve the repository root using a static HTTP server, for example:
 
 ```sh
-node --check project-catalog.js
-node --check script.js
-node --check portfolio-upgrade.js
-node --check portfolio-enhancements.js
-node --check portfolio-lines.js
+python3 -m http.server 8000
 ```
 
-Browser verification covers all language groups, combined search and empty results, project disclosures, theme switching, workflow completion and fetching public commit records. Activity includes all seven larger projects. Responsive rules cover a single-column layout below 760px. Reduced-motion preferences disable decorative motion and immediately complete the workflow illustration.
+Open http://localhost:8000/ and inspect both desktop and mobile layouts.
+
+The refactor was checked in Chromium iframe viewports of 1440x900 and 390x844. Hero heights were 336px/372px; the first project began at 514px/586px. All 31 links met 44x44px, no out-of-bounds content was found, and anchor targets cleared the sticky header by 23px. These are layout checks, not field Core Web Vitals measurements or full accessibility certification.
+
