@@ -17,6 +17,7 @@
   buildDocumentsSection();
   enhanceProjectCards();
   installSmoothAnchorScrolling();
+  installSectionNavigation();
 
 
   function injectStylesheet() {
@@ -25,7 +26,7 @@
 
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "portfolio-enhancements.css?v=20261212-surgical";
+    link.href = "portfolio-enhancements.css?v=20261212-scroll-glass";
     document.head.appendChild(link);
   }
 
@@ -369,6 +370,22 @@
     });
   }
 
+  function installSectionNavigation() {
+    if (!("IntersectionObserver" in window)) return;
+    const links = [...document.querySelectorAll('.desktop-nav a, .mobile-menu a[href^="#"]')];
+    const sections = [...document.querySelectorAll('.hero, #projects, #about, #coursework, #skills, #journey, #contact')];
+    const observer = new IntersectionObserver(entries => {
+      const active = entries.filter(entry => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!active) return;
+      for (const link of links) {
+        if (link.getAttribute("href") === `#${active.target.id}`) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    }, { rootMargin: "-20% 0px -65% 0px" });
+    sections.forEach(section => observer.observe(section));
+  }
+
   function installSmoothAnchorScrolling() {
     document.addEventListener("click", event => {
       const anchor = event.target.closest('a[href^="#"]');
@@ -385,12 +402,8 @@
 
       const header = document.querySelector(".site-header");
       const clearance = (header?.getBoundingClientRect().bottom || 78) + 16;
-      if (window.nomaanLenis && !reduceMotion) {
-        window.nomaanLenis.scrollTo(target, { offset: -clearance, duration: 1.12 });
-      } else {
-        const top = target.getBoundingClientRect().top + window.scrollY - clearance;
-        window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
-      }
+      const top = target.getBoundingClientRect().top + window.scrollY - clearance;
+      window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
 
       history.replaceState(null, "", selector);
     });
@@ -420,4 +433,5 @@
     document.querySelector(".menu-toggle")?.setAttribute("aria-expanded", "false");
   }
 })();
+
 

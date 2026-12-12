@@ -52,8 +52,12 @@
 
   // Header state
   const header = document.querySelector(".site-header");
+  let headerScrolled = false;
   window.addEventListener("scroll", () => {
-    header?.classList.toggle("is-scrolled", window.scrollY > 24);
+    const scrolled = window.scrollY > 24;
+    if (scrolled === headerScrolled) return;
+    headerScrolled = scrolled;
+    header?.classList.toggle("is-scrolled", scrolled);
   }, { passive: true });
 
   // Real photo fallback
@@ -86,21 +90,9 @@
     });
   }
 
-  // Lenis + GSAP
-  if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
+  // Native wheel scrolling; retain the entrance and scroll-reveal animations.
+  if (!reduceMotion && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.15
-    });
-    window.nomaanLenis = lenis;
-
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(time => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
 
     const titleLines = document.querySelectorAll(".title-line");
     gsap.from(titleLines, {
@@ -237,4 +229,5 @@
 
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
+
 
