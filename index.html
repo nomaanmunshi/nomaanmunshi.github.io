@@ -1,192 +1,482 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nomaan Munshi — backend and systems software engineering. Java, Spring Boot, C++17, distributed systems and developer tooling.">
-  <meta name="theme-color" content="#F3F0E8">
-  <title>Nomaan Munshi | Backend &amp; Systems Software Engineer</title>
-  <link rel="stylesheet" href="styles.css?v=20261212-refactor">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nomaan Munshi | Computer, Communications and Electronic Engineering student at the University of Trento, focused on software engineering and backend development." />
+  <meta name="theme-color" content="#F3F0E8" />
+  <title>Nomaan Munshi | Software Engineering Portfolio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=20261212-surgical" />
+  <link rel="stylesheet" href="portfolio-upgrade.css?v=20261212-surgical" />
+  <link rel="stylesheet" href="portfolio-routine.css?v=20261101-2" />
+  <link rel="stylesheet" href="portfolio-lines.css?v=20261129" />
+  <link rel="stylesheet" href="project-catalog.css?v=20261212-surgical" />
 </head>
 <body>
-  <a class="skip-link" href="#projects">Skip to selected projects</a>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">Nomaan Munshi</a>
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="https://github.com/nomaanmunshi">GitHub</a>
-        <a href="assets/Nomaan_Munshi_CV.pdf">CV</a>
-        <a href="https://www.linkedin.com/in/nomaan-munshi-b92927333">LinkedIn</a>
-        <a href="mailto:mohammad.munshi@studenti.unitn.it">Email</a>
-      </nav>
+    <a class="brand magnetic" href="#top" aria-label="Nomaan Munshi home">
+      <span class="brand-mark">NM</span>
+      <span class="brand-name">Nomaan Munshi</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#coursework">Coursework</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle magnetic" type="button" aria-label="Switch colour theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Light</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <main id="top" class="container">
-    <section class="hero" aria-labelledby="role">
-      <div class="identity">
-        <img class="avatar" src="assets/nomaan-profile.jpg" width="64" height="64"
-             alt="Portrait of Nomaan Munshi" loading="lazy" decoding="async">
-        <p class="muted">Trento, Italy<br>Seeking a software engineering internship</p>
-      </div>
-      <h1 id="role">Backend &amp; Systems Software Engineer</h1>
-      <p class="stack">Java / Spring Boot · C++17 · Distributed systems &amp; developer tooling</p>
-      <div class="actions" aria-label="Portfolio actions">
-        <a class="button button-primary" href="#projects">Projects</a>
-        <a class="button" href="assets/Nomaan_Munshi_CV.pdf" download>Download CV</a>
-        <a class="button" href="mailto:mohammad.munshi@studenti.unitn.it">Email</a>
-      </div>
-    </section>
+  <div class="mobile-menu" aria-hidden="true">
+    <a href="#about">About</a>
+    <a href="#coursework">Coursework</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+  </div>
 
-    <section id="projects" class="section-pad" tabindex="-1" aria-labelledby="projects-title">
-      <h2 id="projects-title">Selected projects</h2>
-      <div class="project-list">
-        <article class="project-card" aria-labelledby="testscope-title">
-          <div class="project-heading">
-            <h3 id="testscope-title">TestScope</h3>
-            <a href="https://github.com/nomaanmunshi/TestScope" aria-label="TestScope GitHub repository">GitHub repository</a>
-          </div>
-          <p class="project-summary">Select C++ test suites for a code change and inspect the execution evidence.</p>
-          <div class="project-content">
-            <ul class="decisions">
-              <li>Python and SQLite retain GoogleTest results, process logs and run history.</li>
-              <li>LLVM file coverage maps changes to suites; headers, configuration and unmapped changes trigger a full run.</li>
-            </ul>
-            <div class="evidence">
-              <p><strong>Fixture:</strong> 14/14 assertion-detected mutations retained; 18 enabled tests in five suites. One fixture, one machine, one execution per strategy per mutation.</p>
-              <p><strong>Wall time:</strong> 57.31ms full suite versus 155.88ms selection plus execution. No demonstrated overall speedup.</p>
-              <p><strong>Checks:</strong> 34 backend test definitions in the inspected source; the dated log records 33 backend + 17 browser checks. New dependencies remain a selection limitation.</p>
-            </div>
-          </div>
-          <div class="catalog-links">
-            <a href="https://github.com/nomaanmunshi/TestScope/blob/main/BENCHMARKS.md">Benchmark methodology</a>
-            <a href="https://github.com/nomaanmunshi/TestScope/blob/main/benchmarks/results/checks.log">Dated check log</a>
-            <a href="https://nomaanmunshi.github.io/TestScope/">Measured-results dashboard</a>
-          </div>
-        </article>
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          <span class="title-line">Backend &amp;</span>
+          <span class="title-line serif">systems</span>
+          <span class="title-line accent-word">engineering.</span>
+        </h1>
 
-        <article class="project-card" aria-labelledby="axialtrace-title">
-          <div class="project-heading">
-            <h3 id="axialtrace-title">AxialTrace</h3>
-            <a href="https://github.com/nomaanmunshi/AxialTrace" aria-label="AxialTrace GitHub repository">GitHub repository</a>
-          </div>
-          <p class="project-summary">Check when a simulated motion controller reacts to missing encoder feedback.</p>
-          <div class="project-content">
-            <ul class="decisions">
-              <li>C++17 fixed-step simulation separates controller, actuator and encoder; integer arithmetic produces repeatable traces.</li>
-              <li>A separate replay verifier derives stop deadlines from commands and measurements, excluding physical ground truth.</li>
-            </ul>
-            <div class="evidence">
-              <p><strong>Checks:</strong> 31 GoogleTest cases + four CTest integrations, conditional on platform and tools.</p>
-              <p><strong>Model verification:</strong> 256 fault runs and 18,020 normal-motion configurations. These are simulator sweeps, not hardware evidence or independent test cases.</p>
-              <p><strong>Boundary:</strong> verification trusts the trace's declared rule and recorded window; a short trace can end before the stop deadline.</p>
-            </div>
-          </div>
-          <div class="catalog-links">
-            <a href="https://github.com/nomaanmunshi/AxialTrace/blob/main/docs/validation.md">Validation notes</a>
-            <a href="https://github.com/nomaanmunshi/AxialTrace/blob/main/tests/replay_test.cpp">Verifier tests</a>
-            <a href="https://nomaanmunshi.github.io/AxialTrace/">Recorded C++ replay</a>
-          </div>
-        </article>
+        <p class="hero-intro reveal">
+          Java / Spring Boot · C++17 · Distributed systems &amp; developer tooling.
+          Final-year University of Trento student seeking a software engineering internship.
+        </p>
 
-        <article class="project-card" aria-labelledby="voltcache-title">
-          <div class="project-heading">
-            <h3 id="voltcache-title">VoltCache</h3>
-            <a href="https://github.com/nomaanmunshi/VoltCache" aria-label="VoltCache GitHub repository">GitHub repository</a>
-          </div>
-          <p class="project-summary">Serve a bounded TCP cache while keeping URL resolution available through SQLite fallback.</p>
-          <div class="project-content">
-            <ul class="decisions">
-              <li>One Asio event loop owns sockets, cache state and the bounded command queue; cache commands execute serially.</li>
-              <li>LRU eviction and monotonic expiry manage cached values; the URL shortener uses SQLite as its source of truth.</li>
-              <li>Expiry cleanup and insertion at capacity can sweep O(n) entries on the event loop.</li>
-            </ul>
-            <div class="evidence">
-              <p><strong>Recorded sample:</strong> 8,000 GETs, four persistent loopback clients, 128-byte values, zero errors; 0.339s elapsed.</p>
-              <p><strong>Round-trip latency:</strong> p95 352.9µs / p99 484.7µs. Shared host; one outstanding request per client. No sustained-capacity claim.</p>
-              <p><strong>Demo:</strong> the hosted page is a JavaScript simulation. The C++ server and SQLite application run locally.</p>
-            </div>
-          </div>
-          <div class="catalog-links">
-            <a href="https://github.com/nomaanmunshi/VoltCache/blob/main/docs/benchmark-sample.json">Raw benchmark sample</a>
-            <a href="https://github.com/nomaanmunshi/VoltCache/blob/main/docs/architecture.md">Architecture and limits</a>
-            <a href="https://nomaanmunshi.github.io/VoltCache/">Browser simulation</a>
-          </div>
-        </article>
+        <div class="hero-actions reveal">
+          <a class="button button-primary magnetic" href="#projects">
+            Explore my work
 
-        <article class="project-card" aria-labelledby="ordanis-title">
-          <div class="project-heading">
-            <h3 id="ordanis-title">Ordanis <span class="draft-label">Draft</span></h3>
-            <a href="https://github.com/nomaanmunshi/ordanis" aria-label="Ordanis GitHub repository">GitHub repository</a>
-          </div>
-          <p class="project-summary">Represent multi-step jobs as dependency graphs with persisted task state and separate Java workers.</p>
-          <div class="project-content">
-            <ul class="decisions">
-              <li>Java / Spring Boot control plane stores workflow and task state in PostgreSQL; workers communicate over gRPC.</li>
-              <li>PostgreSQL task selection uses FOR UPDATE SKIP LOCKED; task tokens, heartbeats and retry state coordinate attempts.</li>
-            </ul>
-            <div class="evidence">
-              <p><strong>Inspected source:</strong> workflow compiler, task-state tests and PostgreSQL leasing integration tests exist. The leasing test makes sequential calls.</p>
-              <p><strong>Audit snapshot, 12 December 2026:</strong> the inspected commit's :ordanis-engine:test CI failed. Concurrent recovery correctness is not established.</p>
-            </div>
-          </div>
-          <!-- [TODO: FIX IN REPO BEFORE DEPLOY — resolve TaskLeaseDao.java:94 & 110 lease-expiry checks and green :ordanis-engine:test CI] -->
-          <p class="draft-note">[TODO: FIX IN REPO BEFORE DEPLOY — resolve TaskLeaseDao.java:94 &amp; 110 lease-expiry checks and green :ordanis-engine:test CI]</p>
-          <div class="catalog-links">
-            <a href="https://github.com/nomaanmunshi/ordanis/blob/main/docs/architecture.md">Architecture</a>
-            <a href="https://github.com/nomaanmunshi/ordanis/blob/main/ordanis-server/src/main/java/dev/ordanis/server/persistence/TaskLeaseDao.java#L94">Lease implementation</a>
-            <a href="https://github.com/nomaanmunshi/ordanis/actions/runs/46433915127">Inspected CI failure</a>
-          </div>
-        </article>
-      </div>
-      <p class="audit-date muted">Evidence and source counts were inspected on 12 December 2026. Retained measurements are scoped to their recorded environments.</p>
-    </section>
-
-    <section id="skills" class="section-pad" aria-labelledby="skills-title">
-      <h2 id="skills-title">Technical skills</h2>
-      <dl class="skills-grid">
-        <div><dt>Languages</dt><dd>Java, C++17, Python, SQL</dd></div>
-        <div><dt>Backend and storage</dt><dd>Spring Boot, REST, gRPC, PostgreSQL, SQLite</dd></div>
-        <div><dt>Testing and delivery</dt><dd>GoogleTest, JUnit, LLVM coverage, CMake, Git, Docker</dd></div>
-      </dl>
-    </section>
-
-    <section id="education" class="section-pad" aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
-      <div class="education-list">
-        <div>
-          <h3>University of Trento</h3>
-          <p>BSc in Computer, Communications and Electronic Engineering</p>
-          <p class="muted">September 2024 – September 2027, expected. Core coursework complete; compulsory internship and thesis remaining.</p>
+          </a>
+          <a class="button button-secondary magnetic" href="mailto:mohammad.munshi@studenti.unitn.it">
+            Email
+          </a>
         </div>
-        <div>
-          <h3>Politecnico di Milano</h3>
-          <p class="muted">University exchange · September 2025 – February 2026</p>
+
+        <div class="hero-meta reveal">
+          <span>University of Trento</span>
+          <span>Java backend · C++ systems</span>
+        </div>
+      </div>
+
+      <div class="hero-visual parallax-soft" aria-label="Portrait of Nomaan Munshi">
+        <div class="portrait-frame">
+          <div class="portrait-topline">
+            <span>01 / PROFILE</span>
+            <span class="live-pill"><i></i> Current</span>
+          </div>
+
+          <div class="portrait-wrap">
+            <img
+              class="profile-photo"
+              src="assets/nomaan-profile.jpg"
+              alt="Nomaan Munshi at a mountain lake in Trentino"
+            />
+            <div class="photo-fallback" aria-hidden="true">NM</div>
+          </div>
+
+          <div class="portrait-caption">
+            <div>
+              <p class="caption-label">Current focus</p>
+              <p class="caption-value">Backend applications · C++ systems</p>
+            </div>
+            <div class="availability">2026</div>
+          </div>
+        </div>
+
+        <div class="floating-note note-one">
+          <span class="note-index">A</span>
+          <span>C++ test tooling &amp; replay verification.</span>
+        </div>
+        <div class="floating-note note-two">
+          <span class="note-index">B</span>
+          <span>Java workflows &amp; PostgreSQL state.</span>
         </div>
       </div>
     </section>
 
-    <section id="background" class="section-pad" aria-labelledby="background-title">
-      <h2 id="background-title">Brief background</h2>
-      <p>International student challenges at Linköping University and Łódź University of Technology included collaboration with Grupa Krotoski. As an elected San Bartolomeo residence representative, I communicate residents' concerns to housing management.</p>
+    <section id="projects" class="section-shell projects section-pad">
+      <div class="section-heading">
+        <span class="section-number">01</span>
+        <div>
+          <p class="kicker">Projects</p>
+          <h2>Selected engineering work.<br><em>Testing, systems, applications.</em></h2>
+        </div>
+        <p class="section-aside">Start with test tooling and C++ systems, then explore backend, 3D and Android projects. Filter by language and inspect the implementation, evidence and current limits.</p>
+      </div>
+
+      <div class="project-toolbar" hidden>
+        <div class="project-filters" role="group" aria-label="Filter projects by programming language"><button type="button" class="project-filter" data-language="All" aria-pressed="true">All <span>7</span></button><button type="button" class="project-filter" data-language="Java" aria-pressed="false">Java <span>3</span></button><button type="button" class="project-filter" data-language="C++" aria-pressed="false">C++ <span>3</span></button><button type="button" class="project-filter" data-language="Python" aria-pressed="false">Python <span>2</span></button><button type="button" class="project-filter" data-language="TypeScript" aria-pressed="false">TypeScript <span>3</span></button><button type="button" class="project-filter" data-language="Kotlin" aria-pressed="false">Kotlin <span>1</span></button></div>
+        <label class="project-search">Search projects<input id="project-search" type="search" placeholder="Try Spring Boot or robotics" autocomplete="off"></label>
+      </div>
+      <div class="project-subhead"><span id="project-results" role="status" aria-live="polite">7 projects</span><span>Selected order · depth, verification &amp; completeness</span></div>
+      <div class="published-project-grid catalog-grid">
+<article class="published-project catalog-card spotlight-card" data-project="TestScope" data-languages="Python C++" data-kind="project">
+ <div class="project-card-top"><span class="project-rank" aria-label="Portfolio order 1">01</span><span>Test analytics &amp; developer tools</span><span class="repo-status">Independent project</span></div>
+ <h3>TestScope</h3><p class="project-description">Collects C++ test results, uses coverage to choose test suites for a code change, and explains the results in an inspectable dashboard.</p>
+ <div class="project-tech"><span>Python</span><span>SQLite</span><span>LLVM coverage</span><span>GoogleTest</span><span>JavaScript</span></div>
+ <p class="project-evidence"><a href="https://github.com/nomaanmunshi/TestScope/blob/main/benchmarks/results/checks.log" target="_blank" rel="noreferrer">Dated log: 33 backend + 17 browser checks; inspected source: 34 backend test definitions.</a> <a href="https://github.com/nomaanmunshi/TestScope/blob/main/BENCHMARKS.md" target="_blank" rel="noreferrer">14/14 assertion-detected mutations retained: 18 enabled tests in five suites, one fixture, one machine, one execution per strategy per mutation.</a></p>
+ <details class="project-details"><summary>What I built</summary><ul><li>GoogleTest collection with SQLite history, process logs and failure diagnostics.</li><li>LLVM file-to-suite coverage index and Git-change selection, with full-suite fallbacks.</li><li>Dashboard for run inspection, selection reasons, suspected flaky tests and timing comparisons.</li></ul><p class="project-boundary">File-level selection evaluated on one small fixture. Headers and unmapped changes run the full suite; historical coverage cannot guarantee detection of new dependencies.</p></details>
+ <p class="project-demo-note">Exported measurements; C++ tests run locally. Full suite: 57.31ms; selection plus execution: 155.88ms. No demonstrated overall speedup on this fixture.</p>
+ <div class="catalog-links"><a class="project-demo-link" href="https://nomaanmunshi.github.io/TestScope/" target="_blank" rel="noopener noreferrer" aria-label="Open TestScope measured-results dashboard">Live dashboard ↗</a><a href="https://github.com/nomaanmunshi/TestScope" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/TestScope/blob/main/REVIEW.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="https://github.com/nomaanmunshi/TestScope/blob/main/BENCHMARKS.md" target="_blank" rel="noreferrer">Benchmark evidence</a></div>
+ </article>
+<article class="published-project catalog-card spotlight-card" data-project="AxialTrace" data-languages="C++" data-kind="project">
+ <div class="project-card-top"><span class="project-rank" aria-label="Portfolio order 2">02</span><span>Robotics simulation</span><span class="repo-status">Independent project</span></div>
+ <h3>AxialTrace</h3><p class="project-description">Moves a virtual robotic axis, introduces mechanical or sensor faults, and checks whether the controller requests a stop on time.</p>
+ <div class="project-tech"><span>C++17</span><span>CMake</span><span>GoogleTest</span><span>CSV replay</span></div>
+ <p class="project-evidence"><a href="https://github.com/nomaanmunshi/AxialTrace/blob/main/docs/validation.md" target="_blank" rel="noreferrer">31 GoogleTest cases + 4 CTest integrations. Simulator/model verification: 256 fault runs and 18,020 normal-motion runs without false fault stops; no hardware evidence.</a></p>
+ <details class="project-details"><summary>What I built</summary><ul><li>Fixed-tick simulation with repeatable CSV traces.</li><li>Mechanical jam and frozen-encoder scenarios.</li><li>Independent replay verifier and regression fixtures.</li></ul><p class="project-boundary">Software simulation; no physical robot or safety certification.</p></details>
+ <p class="project-demo-note">Browser replay of recorded C++ runs, with playback, tick inspection and CSV downloads.</p>
+ <div class="catalog-links"><a class="project-demo-link" href="https://nomaanmunshi.github.io/AxialTrace/" target="_blank" rel="noopener noreferrer" aria-label="Open AxialTrace live demo">Live demo ↗</a><a href="https://github.com/nomaanmunshi/AxialTrace" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/AxialTrace/blob/main/docs/validation.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/evidence/Noman_Munshi_CV_Test_Evidence.zip" download aria-label="Download AxialTrace test evidence (ZIP, shared three-project archive)" title="Saved reports for Ordanis, AxialTrace and VoltCache — 29 November 2026">Test evidence (ZIP)</a></div>
+ </article>
+<article class="published-project catalog-card spotlight-card" data-project="VoltCache" data-languages="C++ Python" data-kind="project">
+ <div class="project-card-top"><span class="project-rank" aria-label="Portfolio order 3">03</span><span>Networking &amp; storage</span><span class="repo-status">Independent project</span></div>
+ <h3>VoltCache</h3><p class="project-description">A networked cache with expiration and LRU eviction, demonstrated through a URL shortener that falls back to SQLite.</p>
+ <div class="project-tech"><span>C++17</span><span>Asio</span><span>Python</span><span>SQLite</span><span>CMake</span></div>
+ <p class="project-evidence"><a href="https://github.com/nomaanmunshi/VoltCache/blob/main/docs/benchmark-sample.json" target="_blank" rel="noreferrer">Loopback sample: 8,000 GETs, 4 persistent clients, 128-byte values, zero errors; p95 352.9µs / p99 484.7µs. These are local results, not network-scale measurements.</a></p>
+ <details class="project-details"><summary>What I built</summary><ul><li>TCP server and framed protocol with single-event-loop ownership of cache state.</li><li>Bounded queues, request limits and monotonic-clock expiry.</li><li>Cache-aside URL resolution with persistent SQLite storage.</li></ul><p class="project-boundary">Capacity eviction first sweeps expired entries in O(n); tail costs can grow with cache size. The browser demo is a JavaScript simulation.</p></details>
+ <p class="project-demo-note">Interactive JavaScript simulation of cache hits, expiration, LRU eviction and fallback.</p>
+ <div class="catalog-links"><a class="project-demo-link" href="https://nomaanmunshi.github.io/VoltCache/" target="_blank" rel="noopener noreferrer" aria-label="Open VoltCache live demo">Live demo ↗</a><a href="https://github.com/nomaanmunshi/VoltCache" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/VoltCache/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/evidence/Noman_Munshi_CV_Test_Evidence.zip" download aria-label="Download VoltCache test evidence (ZIP, shared three-project archive)" title="Saved reports for Ordanis, AxialTrace and VoltCache — 29 November 2026">Test evidence (ZIP)</a></div>
+ </article>
+<article class="published-project catalog-card spotlight-card" data-project="ordanis" data-languages="Java TypeScript" data-kind="project">
+ <div class="project-card-top"><span class="project-rank" aria-label="Portfolio order 4">04</span><span>Distributed systems</span><span class="repo-status">Independent project</span></div>
+ <h3>Ordanis</h3><p class="project-description">A Java workflow prototype using PostgreSQL for task state and gRPC between the engine and workers.</p>
+ <div class="project-tech"><span>Java 21</span><span>Spring Boot</span><span>gRPC</span><span>PostgreSQL</span><span>React</span></div>
+ <p class="project-evidence"><a href="https://github.com/nomaanmunshi/ordanis/tree/main/ordanis-engine/src/test" target="_blank" rel="noreferrer">Inspect backend test sources. Passing engine CI and lease-expiry correctness remain unresolved.</a></p>
+ <details class="project-details"><summary>What I built</summary><ul><li>Dependency-graph validation and parallel task scheduling.</li><li>Task-lease, heartbeat, retry and cancellation paths; recovery correctness remains under review.</li><li>Java worker SDK and React operations console.</li></ul><p class="project-boundary">Draft: fix TaskLeaseDao.java:94 &amp; 110 lease-expiry checks and green :ordanis-engine:test CI before claiming reliable recovery. Authentication, tenant isolation and scheduled execution remain planned.</p></details>
+ <p class="project-demo-note">Draft workflow showcase. Lease-expiry checks and engine CI must be fixed before claiming reliable recovery.</p>
+ <div class="catalog-links"><a class="project-demo-link" href="https://nomaanmunshi.github.io/ordanis/" target="_blank" rel="noopener noreferrer" aria-label="Open ordanis live demo">Live demo ↗</a><a href="https://github.com/nomaanmunshi/ordanis" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/ordanis/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/evidence/Noman_Munshi_CV_Test_Evidence.zip" download aria-label="Download Ordanis test evidence (ZIP, shared three-project archive)" title="Saved reports for Ordanis, AxialTrace and VoltCache — 29 November 2026">Test evidence (ZIP)</a></div>
+ </article>
+<article class="published-project catalog-card spotlight-card" data-project="synapse-hea-healthcare-system" data-languages="Java TypeScript" data-kind="project">
+ <div class="project-card-top"><span class="project-rank" aria-label="Portfolio order 5">05</span><span>Healthcare workflows</span><span class="repo-status">Independent rebuild</span></div>
+ <h3>Synapse HEA</h3><p class="project-description">A hospital-management application with patient, doctor and administrator workflows, appointments, prescriptions and billing.</p>
+ <div class="project-tech"><span>Java 21</span><span>Spring Boot</span><span>React</span><span>MySQL</span><span>Redis</span></div>
+ <details class="project-details"><summary>What I built</summary><ul><li>Role-based access, JWT and rotating refresh tokens.</li><li>Transactional appointment handling and Flyway migrations.</li><li>PDF documents, audit records and SSE notifications.</li></ul><p class="project-boundary">Educational application using demo data, not a clinical product.</p></details>
+ <p class="project-demo-note">Browser preview of the healthcare workflows using demo data.</p>
+ <div class="catalog-links"><a class="project-demo-link" href="https://nomaanmunshi.github.io/synapse-hea-healthcare-system/" target="_blank" rel="noopener noreferrer" aria-label="Open Synapse HEA live demo">Live demo ↗</a><a href="https://github.com/nomaanmunshi/synapse-hea-healthcare-system" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/synapse-hea-healthcare-system/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/Synapse_HEA_Phase_2_Engineering_Documentation.pdf" target="_blank" rel="noreferrer">Design PDF</a></div>
+ </article>
+<article class="published-project catalog-card spotlight-card" data-project="tac-krotoski-lodz-digital-twin" data-languages="TypeScript" data-kind="project">
+ <div class="project-card-top"><span class="project-rank" aria-label="Portfolio order 6">06</span><span>3D digital twin</span><span class="repo-status">Student prototype</span></div>
+ <h3>The Air Check</h3><p class="project-description">An interactive workshop digital twin for exploring air-quality readings, acknowledging alerts and exporting reports.</p>
+ <div class="project-tech"><span>TypeScript</span><span>React</span><span>Three.js</span><span>Express</span><span>Socket.IO</span></div>
+ <details class="project-details"><summary>What I built</summary><ul><li>React Three Fiber scene with selectable workshop zones.</li><li>Simulated sensor updates and injectable demo incidents.</li><li>Alert acknowledgement, calibration workspace and CSV export.</li></ul><p class="project-boundary">Sensor values and thresholds are simulated for the prototype.</p></details>
+ <div class="catalog-links"><a href="https://github.com/nomaanmunshi/tac-krotoski-lodz-digital-twin" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/tac-krotoski-lodz-digital-twin/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Engineering notes</a><a href="assets/Grupa_Krotoski_Recommendation.pdf" target="_blank" rel="noreferrer">Recommendation</a></div>
+ </article>
+<article class="published-project catalog-card spotlight-card" data-project="Methodra" data-languages="Kotlin Java" data-kind="project">
+ <div class="project-card-top"><span class="project-rank" aria-label="Portfolio order 7">07</span><span>Android &amp; backend</span><span class="repo-status">Independent project</span></div>
+ <h3>Methodra</h3><p class="project-description">An Android digital-wellbeing app that matches a goal and obstacle to a practical method, then records progress and review.</p>
+ <div class="project-tech"><span>Kotlin</span><span>Jetpack Compose</span><span>Java 21</span><span>Spring Boot</span><span>PostgreSQL</span></div>
+ <details class="project-details"><summary>What I built</summary><ul><li>Deterministic method matching with explainable reasons.</li><li>Focus timer, app rules and local Room persistence.</li><li>Optional accounts and versioned sync through a Java backend.</li></ul><p class="project-boundary">Portfolio Android build; recommendations use rules, not an AI model.</p></details>
+ <div class="catalog-links"><a href="https://github.com/nomaanmunshi/Methodra" target="_blank" rel="noreferrer">Source code</a><a href="https://github.com/nomaanmunshi/Methodra/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noreferrer">Engineering notes</a></div>
+ </article>
+
+</div>
+      <p id="project-empty" class="project-empty" hidden>No projects match this search. Try another term or choose All.</p>
+      <div class="catalog-footer"><p>Seven projects, led by test tooling, C++ systems and backend workflows. Open a project’s details for implementation and current limits.</p><a href="https://github.com/nomaanmunshi?tab=repositories" target="_blank" rel="noreferrer">All GitHub repositories</a></div>
+      <aside id="commitproof" class="planned-project" aria-labelledby="commitproof-title">
+        <div class="planned-project-copy">
+          <p class="kicker">What’s next</p>
+          <h3 id="commitproof-title">CommitProof</h3>
+          <p>I’m planning a Go/Linux tool to test whether a database preserves committed transactions after controlled failures, starting with bbolt.</p>
+          <p class="planned-project-timing">A project I plan to build over the next few months.</p>
+        </div>
+        <div class="planned-project-scope">
+          <span class="planned-project-status">Planned project</span>
+          <h4>First milestone</h4>
+          <p>Run a small transaction workload, record commit acknowledgements, crash the database process, and check the recovered data against that history.</p>
+          <p class="planned-project-stack">Proposed stack · Go / Linux / bbolt</p>
+        </div>
+      </aside>
+      <div class="engineering-lab" aria-labelledby="lab-title">
+        <div class="lab-copy"><p class="kicker">Inside the engineering</p><h3 id="lab-title">When a worker<br><em>stops responding.</em></h3><p>Explore Ordanis’s intended recovery flow. Lease expiry and reassignment are illustrated here; backend correctness remains unverified pending the lease-check and CI fixes.</p><p class="lab-caption">Conceptual browser illustration, not evidence of working backend recovery; the Java backend is not running here.</p></div>
+        <div class="lab-console"><div class="lab-console-head"><span>Workflow recovery</span><span>Illustration</span></div><ol class="lab-stages"><li data-stage="0">Task queued</li><li data-stage="1">Worker A receives lease</li><li data-stage="2">Worker A disconnects</li><li data-stage="3">Lease expires</li><li data-stage="4">Worker B retries</li><li data-stage="5">Task completes</li></ol><p class="lab-output" role="status" aria-live="polite">Ready. Run the scenario to follow the recovery.</p><button class="button button-secondary" id="run-recovery" type="button" disabled>Run recovery scenario</button></div>
+      </div>
+      <aside class="github-activity" aria-label="Recent public GitHub activity"><div><p class="kicker">From the repositories</p><h3>Recent public commits</h3><p id="activity-status">Load the latest commits from the seven larger projects.</p></div><button class="button button-secondary" id="load-activity" type="button" disabled>Load GitHub activity</button><ul id="activity-list"></ul></aside>
+
     </section>
 
-    <section id="contact" class="section-pad" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <div class="contact-links">
-        <a href="mailto:mohammad.munshi@studenti.unitn.it">mohammad.munshi@studenti.unitn.it</a>
-        <a href="https://github.com/nomaanmunshi">GitHub profile</a>
-        <a href="https://www.linkedin.com/in/nomaan-munshi-b92927333">LinkedIn profile</a>
-        <a href="assets/Nomaan_Munshi_CV.pdf">CV (PDF)</a>
+    <section class="marquee-band" aria-label="Areas of focus">
+      <div class="marquee-track">
+        <span>Java</span><i>✦</i>
+        <span>Spring Boot</span><i>✦</i>
+        <span>C++</span><i>✦</i>
+        <span>Software Engineering</span><i>✦</i>
+        <span>Backend Development</span><i>✦</i>
+        <span>SQL</span><i>✦</i>
+        <span>Python</span><i>✦</i>
+        <span>Java</span><i>✦</i>
+        <span>Spring Boot</span><i>✦</i>
+        <span>C++</span><i>✦</i>
+        <span>Software Engineering</span><i>✦</i>
+        <span>Backend Development</span><i>✦</i>
+      </div>
+    </section>
+
+    <section id="about" class="section-shell about section-pad">
+      <div class="section-heading">
+        <span class="section-number">02</span>
+        <div>
+          <p class="kicker">About</p>
+          <h2>Backend applications.<br><em>C++ systems and test tooling.</em></h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-main spotlight-card reveal-card">
+          <p class="large-copy">
+            I’m developing into a software engineer through a mix of university fundamentals,
+            backend projects and consistent problem-solving practice.
+          </p>
+          <p>
+            My degree combines computing, communications and engineering. Outside university,
+            I’m strengthening Java backend development, C++ data structures and algorithms,
+            databases and testing. I’m also learning how software interacts with microcontrollers
+            and electronics, while developing my Python and AI/ML foundations.
+          </p>
+          <div class="about-signature" role="img" aria-label="Nomaan Munshi signature"></div>
+        </article>
+
+        <article class="fact-card spotlight-card reveal-card">
+          <span class="fact-label">Degree</span>
+          <strong>Bachelor’s in Computer, Communications and Electronic Engineering</strong>
+          <span>University of Trento · Sep 2024 – Sep 2027 (expected)</span>
+        </article>
+
+        <article class="fact-card spotlight-card reveal-card">
+          <span class="fact-label">Direction</span>
+          <strong>Software engineering & backend development</strong>
+          <span>Practical systems, clear code and solid fundamentals</span>
+        </article>
+
+        <article class="fact-card spotlight-card reveal-card">
+          <span class="fact-label">Current priorities</span>
+          <strong>Java · Spring · C++ DSA · SQL</strong>
+          <span>With testing, operating systems and networking alongside</span>
+        </article>
+      </div>
+    </section>
+
+
+    <section id="coursework" class="section-shell coursework section-pad">
+      <div class="section-heading">
+        <span class="section-number">03</span>
+        <div>
+          <p class="kicker">Selected coursework</p>
+          <h2>Academic foundations<br><em>behind the code.</em></h2>
+        </div>
+        <p class="section-aside">
+          Core coursework complete; compulsory internship and thesis remaining.
+        </p>
+      </div>
+
+      <div class="coursework-grid">
+        <article class="coursework-card spotlight-card">
+          <div class="coursework-card-top">
+            <span class="coursework-index">01</span>
+            <span>Software & computing</span>
+          </div>
+          <h3>Core systems</h3>
+          <div class="course-list">
+            <span>Software Engineering</span>
+            <span>Processing Systems</span>
+            <span>Databases</span>
+            <span>Introduction to Computer Programming</span>
+          </div>
+        </article>
+
+        <article class="coursework-card spotlight-card">
+          <div class="coursework-card-top">
+            <span class="coursework-index">02</span>
+            <span>Data & mathematics</span>
+          </div>
+          <h3>Analytical foundations</h3>
+          <div class="course-list">
+            <span>Probability</span>
+            <span>Geometry & Linear Algebra</span>
+            <span>Calculus I</span>
+            <span>Remote Sensing Systems & Image Analysis</span>
+          </div>
+        </article>
+
+        <article class="coursework-card spotlight-card">
+          <div class="coursework-card-top">
+            <span class="coursework-index">03</span>
+            <span>Interdisciplinary</span>
+          </div>
+          <h3>Engineering context</h3>
+          <div class="course-list">
+            <span>Business Organization & Management</span>
+            <span>ECIU: Building Cities of the Future</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="skills section-pad">
+      <div class="section-shell">
+        <div class="section-heading section-heading-light">
+          <span class="section-number">04</span>
+          <div>
+            <p class="kicker">Skills</p>
+            <h2>What I work with,<br><em>grouped by purpose.</em></h2>
+          </div>
+          <p class="section-aside">
+            Technologies used across coursework and projects, organised by their role in a system, not by subjective percentage scores.
+          </p>
+        </div>
+
+        <div class="skills-grid skills-grid-grouped">
+          <article class="skill-card skill-group spotlight-card">
+            <div class="skill-top"><span class="skill-index">01</span><span>Server-side development</span></div>
+            <h3>Backend & APIs</h3>
+            <p>Structured backend applications, REST endpoints, authentication flows, validation and tested service logic.</p>
+            <div class="skill-tags">
+              <span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>Spring Security</span><span>JWT</span><span>JUnit</span><span>Mockito</span>
+            </div>
+          </article>
+
+          <article class="skill-card skill-group spotlight-card">
+            <div class="skill-top"><span class="skill-index">02</span><span>Persistence</span></div>
+            <h3>Databases & Caching</h3>
+            <p>Relational modelling, query design and connecting application logic to persistent and cached data.</p>
+            <div class="skill-tags">
+              <span>SQL</span><span>MySQL</span><span>Redis</span><span>JPA / Hibernate</span><span>Schema Design</span>
+            </div>
+          </article>
+
+          <article class="skill-card skill-group spotlight-card">
+            <div class="skill-top"><span class="skill-index">03</span><span>Client-side development</span></div>
+            <h3>Frontend</h3>
+            <p>Responsive interfaces that consume backend services and keep application flows clear for users.</p>
+            <div class="skill-tags">
+              <span>React</span><span>TypeScript</span><span>JavaScript</span><span>HTML</span><span>CSS</span>
+            </div>
+          </article>
+
+          <article class="skill-card skill-group spotlight-card">
+            <div class="skill-top"><span class="skill-index">04</span><span>Workflow & delivery</span></div>
+            <h3>Tools & Infrastructure</h3>
+            <p>Source control, API testing, containers and repeatable development and deployment workflows.</p>
+            <div class="skill-tags">
+              <span>Git</span><span>GitHub</span><span>Docker</span><span>Nginx</span><span>Postman</span><span>GitHub Actions</span>
+            </div>
+          </article>
+
+          <article class="skill-card skill-group skill-group-wide spotlight-card">
+            <div class="skill-top"><span class="skill-index">05</span><span>Programming & foundations</span></div>
+            <h3>Languages & Computer Science</h3>
+            <p>Problem solving and core computing knowledge alongside project work, with attention to what happens below the framework layer.</p>
+            <div class="skill-tags">
+              <span>C++</span><span>Python</span><span>Data Structures & Algorithms</span><span>Operating Systems</span><span>Computer Networks</span><span>Software Engineering</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="journey" class="journey section-pad">
+      <div class="section-shell">
+        <div class="section-heading section-heading-light">
+          <span class="section-number">05</span>
+          <div>
+            <p class="kicker">Journey</p>
+            <h2>Where I am now,<br><em>without pretending I’m finished.</em></h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">2024 - present</div>
+            <div class="timeline-content">
+              <h3>University of Trento</h3>
+              <p>BSc in Computer, Communications and Electronic Engineering. Core coursework complete; compulsory internship and thesis remaining. Expected graduation: September 2027. Merit scholarship: EUR 7,200/year and full tuition waiver.</p>
+            </div>
+            <div class="timeline-tag">Education</div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">Current</div>
+            <div class="timeline-content">
+              <h3>Backend engineering foundation</h3>
+              <p>Deepening Java, Spring Boot, SQL, testing and practical application design.</p>
+            </div>
+            <div class="timeline-tag">Focus</div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">Current</div>
+            <div class="timeline-content">
+              <h3>Problem solving in C++</h3>
+              <p>Building DSA consistency while strengthening operating systems, networking and databases.</p>
+            </div>
+            <div class="timeline-tag">Practice</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-shell contact section-pad">
+      <div class="contact-panel">
+        <p class="kicker">Contact</p>
+        <h2>Have a serious opportunity<br>or a useful conversation?</h2>
+        <p class="contact-copy">
+          For software engineering internships, technical collaboration or a thoughtful conversation,
+          reach me directly.
+        </p>
+        <div class="contact-actions">
+          <a class="button button-primary magnetic" href="mailto:mohammad.munshi@studenti.unitn.it">Email me</a>
+          <a class="button button-secondary magnetic" href="https://github.com/nomaanmunshi" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+        <div class="contact-email">mohammad.munshi@studenti.unitn.it</div>
       </div>
     </section>
   </main>
 
-  <footer class="container site-footer">
-    <p class="muted">© 2026 Nomaan Munshi</p>
+  <footer class="site-footer section-shell">
+    <span>© <span id="year"></span> Nomaan Munshi</span>
+    <span>Java · C++ · Test tooling</span>
     <a href="#top">Back to top</a>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js?v=20261212-surgical"></script>
+  <script src="portfolio-enhancements.js?v=20261212-surgical"></script>
+  <script src="portfolio-upgrade.js?v=20261212-surgical"></script>
+  <script src="portfolio-routine.js?v=20261101-1"></script>
+  <script src="portfolio-lines.js?v=20261129"></script>
+  <script src="project-catalog.js?v=20261210"></script>
 </body>
 </html>
+
