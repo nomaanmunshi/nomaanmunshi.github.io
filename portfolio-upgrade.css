@@ -78,28 +78,22 @@ body {
    -------------------------------------------------------------------------- */
 .site-header,
 .site-header.is-scrolled {
-  background: rgba(26, 29, 24, .92);
-  -webkit-backdrop-filter: blur(12px) saturate(115%);
-  backdrop-filter: blur(12px) saturate(115%);
-  border: .5px solid rgba(255, 255, 255, .16);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .12);
+  background: rgba(14, 16, 13, .58);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 12px 40px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.07);
 }
-
+.site-header.is-scrolled { background: rgba(14,16,13,.66); }
 html[data-theme="light"] .site-header,
 html[data-theme="light"] .site-header.is-scrolled {
-  background: rgba(250, 247, 240, .92);
-  border-color: rgba(54, 59, 45, .16);
-  box-shadow: 0 8px 24px rgba(60, 56, 45, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
+  background: rgba(247,244,237,.68);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  border-color: rgba(40,40,30,.10);
+  box-shadow: 0 12px 34px rgba(60,56,45,.10), inset 0 1px 0 rgba(255,255,255,.62);
 }
 
-.site-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(135deg, rgba(255,255,255,.28), transparent 42%, rgba(255,255,255,.05));
-}
 .site-header > * { position: relative; }
 .site-header a, .site-header button { color: var(--text); }
 .desktop-nav a { padding-inline: 6px; border-radius: 999px; }
@@ -856,3 +850,28 @@ html[data-theme="light"] .credential-card {
 }
 
 
+
+
+/* Ivory textile and tailored pinstripes, kept quieter than the engineering content. */
+html[data-theme="light"] body {
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(142,175,99,.065), transparent 34rem),
+    repeating-linear-gradient(90deg, transparent 0 63px, rgba(28,42,58,.028) 63px 64px, transparent 64px 67px, rgba(28,42,58,.016) 67px 68px, transparent 68px 128px),
+    repeating-linear-gradient(0deg, rgba(101,103,95,.018) 0 1px, transparent 1px 4px),
+    #F3F0E8;
+}
+html[data-theme="light"] .hero::before {
+  content: "";
+  position: absolute;
+  inset: 100px -12px 32px;
+  border-inline: 1px solid rgba(28,42,58,.12);
+  pointer-events: none;
+  z-index: 0;
+}
+@media (max-width: 560px) {
+  html[data-theme="light"] .hero::before { inset-inline: -6px; }
+}
+@media (prefers-contrast: more) {
+  html[data-theme="light"] body { background: #F3F0E8; }
+  html[data-theme="light"] .hero::before { display: none; }
+}

@@ -90,9 +90,22 @@
     });
   }
 
-  // Native wheel scrolling; retain the entrance and scroll-reveal animations.
+  // Keep the original smooth-wheel feel alongside the lightweight SVG masks.
   if (!reduceMotion && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
+
+    if (window.Lenis) {
+      const lenis = new Lenis({
+        duration: 1.15,
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.15
+      });
+      window.nomaanLenis = lenis;
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(time => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
 
     const titleLines = document.querySelectorAll(".title-line");
     gsap.from(titleLines, {
@@ -229,5 +242,6 @@
 
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
+
 
 

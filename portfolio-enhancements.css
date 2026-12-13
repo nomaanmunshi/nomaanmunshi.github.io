@@ -1,12 +1,13 @@
 /* Final portfolio enhancements: simple documents, smooth navigation and clear project interactions. */
 
-/* The serif descender in “beyond” was clipped by the animated title wrapper. */
-.hero-title .title-line.serif {
+/* Leave room for descenders and italic overhang on every headline line. */
+.hero-title .title-line {
   overflow: visible;
-  line-height: .92;
-  padding-bottom: .13em;
-  margin-bottom: -.10em;
+  line-height: 1.02;
+  padding-block: .04em;
+  padding-inline-end: .06em;
 }
+.hero-title .title-line.serif { margin-bottom: 0; }
 
 .header-cv-link,
 .header-github-link,
@@ -205,14 +206,15 @@
   padding-inline: 14px;
   border-radius: 16px;
   grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
-  transition: border-color .2s ease, box-shadow .2s ease;
+  transition: width .3s ease, height .3s ease, top .3s ease,
+    padding .3s ease, background .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
 
 .site-header.is-scrolled {
-  width: min(1180px, calc(100vw - 40px));
-  height: 62px;
-  top: 14px;
-  padding-inline: 14px;
+  width: min(1120px, calc(100vw - 32px));
+  height: 58px;
+  top: 10px;
+  padding-inline: 12px;
 }
 
 .brand { gap: 9px; }
@@ -235,7 +237,7 @@
     width: min(980px, calc(100vw - 32px));
     grid-template-columns: 1fr auto 1fr;
   }
-  .site-header.is-scrolled { width: min(980px, calc(100vw - 32px)); }
+  .site-header.is-scrolled { width: min(940px, calc(100vw - 26px)); }
   .desktop-nav { gap: 18px; }
 }
 
@@ -319,3 +321,4 @@
   .desktop-nav { display: none; }
   .menu-toggle { display: block; }
 }
+

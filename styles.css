@@ -198,11 +198,12 @@ img { display: block; max-width: 100%; }
 .hero-title {
   margin: 28px 0 26px;
   font-size: clamp(4.4rem, 6.6vw, 6.6rem);
-  line-height: .82;
+  line-height: 1.02;
   letter-spacing: -.075em;
   font-weight: 600;
 }
-.title-line { display: block; overflow: hidden; }
+.title-line { display: block; overflow: visible; }
+.hero-copy { min-width: 0; }
 .title-line.serif {
   font-family: "Instrument Serif", serif;
   font-weight: 400;
@@ -695,7 +696,7 @@ img { display: block; max-width: 100%; }
   .site-header { top: 10px; width: calc(100vw - 20px); height: 64px; }
   .brand-name { display: none; }
   .hero { padding-top: 125px; }
-  .hero-title { font-size: clamp(3.2rem, 14vw, 4.5rem); line-height: .86; }
+  .hero-title { font-size: clamp(3.2rem, 14vw, 4.5rem); line-height: 1.02; }
   .hero-intro { font-size: .96rem; }
   .hero-meta { display: grid; gap: 8px; }
   .hero-meta span::after { display: none; }
@@ -888,4 +889,5 @@ html[data-theme="light"] .about-signature {
   .coursework-card { min-height: 325px; padding: 24px; }
   .coursework-card h3 { font-size: clamp(3rem, 15vw, 4.7rem); }
 }
+
 

@@ -26,7 +26,7 @@
 
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "portfolio-enhancements.css?v=20261212-scroll-glass";
+    link.href = "portfolio-enhancements.css?v=20261213-heritage";
     document.head.appendChild(link);
   }
 
@@ -402,8 +402,12 @@
 
       const header = document.querySelector(".site-header");
       const clearance = (header?.getBoundingClientRect().bottom || 78) + 16;
-      const top = target.getBoundingClientRect().top + window.scrollY - clearance;
-      window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+      if (window.nomaanLenis && !reduceMotion) {
+        window.nomaanLenis.scrollTo(target, { offset: -clearance, duration: 1.12 });
+      } else {
+        const top = target.getBoundingClientRect().top + window.scrollY - clearance;
+        window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+      }
 
       history.replaceState(null, "", selector);
     });
@@ -433,5 +437,6 @@
     document.querySelector(".menu-toggle")?.setAttribute("aria-expanded", "false");
   }
 })();
+
 
 
