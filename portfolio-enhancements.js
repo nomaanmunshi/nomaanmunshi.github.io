@@ -22,7 +22,7 @@
 
   function injectStylesheet() {
     const old = document.querySelector('link[href*="portfolio-enhancements.css"]');
-    if (old) old.remove();
+    if (old) return;
 
     const link = document.createElement("link");
     link.rel = "stylesheet";
