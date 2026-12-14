@@ -30,12 +30,19 @@
   });
   const menuToggle = document.querySelector("#menu-toggle");
   const menu = document.querySelector("#mobile-menu");
+  const header = document.querySelector(".site-header");
+  let lastScrollY = Math.max(0, scrollY);
+  function showHeader() {
+    header.classList.remove("is-hidden");
+  }
+  header.addEventListener("focusin", showHeader);
   function closeMenu() {
     menu.hidden = true;
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation");
   }
   menuToggle.addEventListener("click", () => {
+    showHeader();
     menu.hidden = !menu.hidden;
     menuToggle.setAttribute("aria-expanded", String(!menu.hidden));
     menuToggle.setAttribute(
@@ -127,6 +134,20 @@
     { passive: true },
   );
   const focusPanels = [...document.querySelectorAll(".focus-panels details")];
+  const hoverPanels = matchMedia(
+    "(min-width: 851px) and (hover: hover) and (pointer: fine)",
+  );
+  function openPanel(panel) {
+    focusPanels.forEach((other) => {
+      other.open = other === panel;
+    });
+  }
+  focusPanels.forEach((panel) => {
+    panel.addEventListener("pointerenter", (event) => {
+      if (hoverPanels.matches && event.pointerType !== "touch")
+        openPanel(panel);
+    });
+  });
   focusPanels.forEach((panel) =>
     panel.addEventListener("toggle", () => {
       if (panel.open)
@@ -168,6 +189,37 @@
     }),
   );
   search.addEventListener("input", filterProjects);
+
+  // Only update a hovered surface; no permanent animation loop or touch handlers.
+  const pointerEffects = matchMedia(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  );
+  document
+    .querySelectorAll(
+      ".catalog-card, .spotlight-slide, .course-grid article, .bento, .about-copy, .journey-card, .tool-card, .document-card, .contact-grid, .focus-panels details",
+    )
+    .forEach((surface) => {
+      surface.classList.add("cursor-spotlight");
+      let frame;
+      let pointerX = 0;
+      let pointerY = 0;
+      surface.addEventListener("pointermove", (event) => {
+        if (!pointerEffects.matches || event.pointerType === "touch") return;
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          const bounds = surface.getBoundingClientRect();
+          surface.style.setProperty("--spot-x", `${pointerX - bounds.left}px`);
+          surface.style.setProperty("--spot-y", `${pointerY - bounds.top}px`);
+          frame = null;
+        });
+      });
+      surface.addEventListener("pointerleave", () => {
+        cancelAnimationFrame(frame);
+        frame = null;
+      });
+    });
 
   const run = document.querySelector("#run-recovery");
   const stages = [...document.querySelectorAll(".lab-stages li")];
@@ -311,7 +363,7 @@
     { threshold: 0.12 },
   );
   document
-    .querySelectorAll(".reveal")
+    .querySelectorAll(".reveal, .course-grid article")
     .forEach((element) => reveals.observe(element));
   const navLinks = [...document.querySelectorAll(".site-header nav a")];
   const navObserver = new IntersectionObserver(
@@ -336,6 +388,20 @@
   function updateProgress() {
     const max = root.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+    const position = Math.max(0, Math.min(scrollY, max));
+    const delta = position - lastScrollY;
+    if (
+      position < 100 ||
+      !menu.hidden ||
+      header.querySelector(":focus-visible")
+    ) {
+      showHeader();
+    } else if (delta < -1) {
+      showHeader();
+    } else if (delta > 3) {
+      header.classList.add("is-hidden");
+    }
+    lastScrollY = position;
     progressPending = false;
   }
   function queueProgress() {

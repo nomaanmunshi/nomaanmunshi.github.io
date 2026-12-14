@@ -46,3 +46,7 @@ python3 -m http.server 8000
 Open http://localhost:8000/. Check desktop/mobile navigation, keyboard carousel controls, language/search combinations, empty results, disclosures, document links and the finite recovery illustration. Review dark mode and reduced-motion behaviour as well.
 
 The journey cards use the supplied Università di Trento, ECIU and Opera Universitaria images. The Polimi card includes the supplied silent campus clip transcoded to H.264 MP4 at 540px width, with a still poster, inline controls and no automatic playback. The clip loads only on demand. The full MOV is not shipped to visitors.
+
+## Interaction update — 14 December 2026
+
+The header hides on downward scrolling past the first 100px and reappears when scrolling up. It stays available while the mobile menu is open or a navigation control has keyboard focus. Desktop focus panels open on pointer hover; touch and keyboard disclosure controls remain native. Card spotlights follow a fine pointer using requestAnimationFrame only while it moves. Coursework cards enter with a short stagger and respond to hover with a small lift and row emphasis. Motion effects are disabled for reduced-motion preferences.
