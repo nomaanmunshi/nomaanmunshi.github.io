@@ -3,6 +3,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
   const themeToggle = document.querySelector("#theme-toggle");
+  const favicon = document.querySelector("#site-favicon");
   function setTheme(theme) {
     root.dataset.theme = theme;
     themeToggle.setAttribute(
@@ -11,6 +12,9 @@
     );
     document.querySelector('meta[name="theme-color"]').content =
       theme === "light" ? "#F3F0E8" : "#0B0D0A";
+    if (favicon) {
+      favicon.href = `assets/${theme === "light" ? "favicon" : "favicon-dark"}.svg?v=20261214-6`;
+    }
   }
   try {
     setTheme(
@@ -138,15 +142,19 @@
     "(min-width: 851px) and (hover: hover) and (pointer: fine)",
   );
   function openPanel(panel) {
+    if (panel.open) return;
     focusPanels.forEach((other) => {
       other.open = other === panel;
     });
   }
   focusPanels.forEach((panel) => {
+    let hoverTimer;
     panel.addEventListener("pointerenter", (event) => {
-      if (hoverPanels.matches && event.pointerType !== "touch")
-        openPanel(panel);
+      if (!hoverPanels.matches || event.pointerType === "touch") return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => openPanel(panel), 100);
     });
+    panel.addEventListener("pointerleave", () => clearTimeout(hoverTimer));
   });
   focusPanels.forEach((panel) =>
     panel.addEventListener("toggle", () => {

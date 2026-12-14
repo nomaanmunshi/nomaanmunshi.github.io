@@ -50,3 +50,9 @@ The journey cards use the supplied Università di Trento, ECIU and Opera Univers
 ## Interaction update — 14 December 2026
 
 The header hides on downward scrolling past the first 100px and reappears when scrolling up. It stays available while the mobile menu is open or a navigation control has keyboard focus. Desktop focus panels open on pointer hover; touch and keyboard disclosure controls remain native. Card spotlights follow a fine pointer using requestAnimationFrame only while it moves. Coursework cards enter with a short stagger and respond to hover with a small lift and row emphasis. Motion effects are disabled for reduced-motion preferences.
+
+The focus-panel opening uses a 100ms hover-intent delay, 780ms eased width expansion, a cross-fade between the vertical and horizontal heading, and staggered copy entry. Desktop panel height stays stable while the panel expands; mobile panels retain their natural height and tap controls.
+
+The header and footer use the supplied three-dimensional NM mark, prepared on transparency. Its light-mode treatment uses a deeper green for contrast; dark mode retains the brighter original shading. The browser-tab favicon switches at the same time as the site theme. Self-contained SVG favicon assets embed the logo for reliable loading without external SVG resource dependencies.
+
+The hero label above the headline has been removed. The gradient headline span reserves explicit bottom space so descending letters such as g remain fully painted.
