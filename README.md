@@ -1,4 +1,4 @@
-# Noman Munshi — portfolio
+# Nomaan Munshi — portfolio
 
 Static portfolio published at https://nomaanmunshi.github.io/ through GitHub Pages from the repository root on `main`.
 

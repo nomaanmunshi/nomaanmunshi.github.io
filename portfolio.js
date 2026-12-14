@@ -353,7 +353,7 @@
     event.preventDefault();
     const data = new FormData(form);
     const subject = `${data.get("topic")} — ${String(data.get("name")).trim()}`;
-    const body = `Hi Noman,\n\n${String(data.get("message")).trim()}\n\nBest,\n${String(data.get("name")).trim()}`;
+    const body = `Hi Nomaan,\n\n${String(data.get("message")).trim()}\n\nBest,\n${String(data.get("name")).trim()}`;
     const url = `mailto:mohammad.munshi@studenti.unitn.it?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     document.querySelector("#contact-status").textContent =
       "Opening a draft in your email app. Review and send it there. If no app opens, use the direct email link.";
