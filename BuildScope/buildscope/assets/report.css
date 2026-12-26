@@ -1,0 +1,258 @@
+:root {
+  color-scheme:light;
+  --ink:#20282b;
+  --muted:#626c70;
+  --rule:#d8dcda;
+  --paper:#f6f5f0;
+  --accent:#335a67;
+}
+* {
+  box-sizing:border-box;
+}
+html {
+  scroll-behavior:smooth;
+}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.wrap {
+  max-width:1180px;
+  margin:auto;
+  padding:0 36px;
+}
+header {
+  background:#e8ebe5;
+  border-bottom:1px solid var(--rule);
+  padding:56px 0 0;
+}
+h1 {
+  font-size:clamp(42px,8vw,76px);
+  letter-spacing:-.06em;
+  line-height:1.04;
+  margin:12px 0 20px;
+  font-weight:650;
+}
+h2 {
+  font-size:29px;
+  font-weight:600;
+  letter-spacing:-.035em;
+  margin:4px 0 12px;
+}
+p {
+  color:var(--muted);
+  max-width:850px;
+  margin:12px 0;
+}
+.eyebrow {
+  font-size:11px;
+  font-weight:650;
+  letter-spacing:.16em;
+  color:var(--accent);
+  margin:0;
+}
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:26px;
+  margin-top:35px;
+  padding:15px 0;
+}
+a {
+  color:var(--ink);
+  text-decoration:none;
+}
+a:hover {
+  text-decoration:underline;
+}
+section {
+  padding:42px 0;
+  border-bottom:1px solid var(--rule);
+  scroll-margin-top:15px;
+}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+}
+.facts {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin:24px 0;
+}
+.fact {
+  border-top:2px solid var(--accent);
+  padding:12px 0;
+}
+.fact strong {
+  font-size:28px;
+  display:block;
+  font-weight:550;
+  letter-spacing:-.035em;
+}
+.fact span {
+  font-size:12px;
+  color:var(--muted);
+}
+label {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  min-width:190px;
+}
+input,select,button {
+  font:inherit;
+  color:var(--ink);
+  background:#fff;
+  border:1px solid #bdc5c2;
+  border-radius:4px;
+  padding:9px 12px;
+}
+input,select {
+  display:block;
+  width:100%;
+  margin-top:5px;
+}
+button {
+  cursor:pointer;
+  margin-top:18px;
+}
+button:hover {
+  background:#e5ebe8;
+}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {
+  outline:2px solid #2c667a;
+  outline-offset:3px;
+}
+.scroll {
+  overflow-x:auto;
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+caption {
+  text-align:left;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--muted);
+  padding:15px 0;
+}
+th,td {
+  text-align:left;
+  border-bottom:1px solid var(--rule);
+  padding:10px 12px;
+  white-space:nowrap;
+}
+th {
+  font-weight:550;
+  color:var(--muted);
+}
+td:first-child,th:first-child {
+  padding-left:0;
+}
+svg {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.chart {
+  margin:24px 0;
+  overflow-x:auto;
+}
+.chart svg {
+  min-width:900px;
+}
+.chart svg text {
+  font:12px system-ui;
+  fill:var(--ink);
+}
+.chart svg .value {
+  font-weight:550;
+}
+.notice {
+  padding:14px 18px;
+  background:#e8eee8;
+  border-left:3px solid #557c66;
+  margin-top:25px;
+}
+.notice.failed {
+  background:#f5e6df;
+  border-color:#a34e32;
+}
+.empty {
+  padding:20px 0;
+  color:var(--muted);
+}
+details {
+  margin-top:28px;
+}
+summary {
+  cursor:pointer;
+  font-weight:550;
+}
+#environment pre {
+  font:12px/1.6 ui-monospace,monospace;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#eeeee9;
+  padding:18px;
+}
+#warnings {
+  padding-left:20px;
+  color:var(--muted);
+  font-size:13px;
+}
+#timeline-chart svg {
+  min-width:800px;
+}
+footer {
+  padding-top:30px!important;
+  padding-bottom:35px!important;
+  color:var(--muted);
+  font-size:12px;
+}
+@media(max-width:700px) {
+  .wrap {
+    padding:0 20px;
+  }
+  header {
+    padding-top:35px;
+  }
+  nav {
+    gap:16px;
+    font-size:12px;
+  }
+  .facts {
+    grid-template-columns:repeat(2,1fr);
+  }
+  .section-heading {
+    display:block;
+  }
+  .section-heading label {
+    margin-top:15px;
+  }
+  h2 {
+    font-size:25px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+}
+
+#replay-failures pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 420px;
+  overflow-y: auto;
+  font: 12px/1.6 ui-monospace, monospace;
+}

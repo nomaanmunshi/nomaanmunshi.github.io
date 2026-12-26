@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuildScope report</title><style>__STYLE__</style></head>
+<body>
+<header><div class="wrap"><p class="eyebrow">C++ BUILD MEASUREMENTS</p><h1>BuildScope</h1><p id="subtitle"></p><nav aria-label="Report sections"><a href="#builds">Controlled builds</a><a href="#replay">Commit replay</a><a href="#headers">Headers</a><a href="#timeline">Timeline</a><a href="#method">Method</a></nav></div></header>
+<main class="wrap">
+<div id="status" role="status"></div><div class="facts" id="facts"></div>
+<section id="builds"><div class="section-heading"><div><p class="eyebrow">01 / CONTROLLED BUILDS</p><h2>Five configurations, measured</h2></div><label>Scenario<select id="scenario"></select></label></div><p>Median elapsed seconds. Lower is faster. Configuration and optional verification time are excluded.</p><div id="build-chart" class="chart"></div><div class="scroll"><table id="build-table"><caption>Build measurements</caption></table></div></section>
+<section id="replay"><p class="eyebrow">02 / HISTORICAL CHECKOUTS</p><h2>Incremental builds across real commits</h2><p id="replay-note"></p><div id="replay-chart" class="chart"></div><div class="scroll"><table id="replay-table"><caption>Replay measurements</caption></table></div><div id="replay-failures"></div></section>
+<section id="headers"><div class="section-heading"><div><p class="eyebrow">03 / HEADER INVESTIGATION</p><h2>Rebuild amplifiers</h2></div><label>Find a header<input id="header-search" type="search" placeholder="Path contains…"></label></div><p id="header-note"></p><div id="header-chart" class="chart"></div><div class="scroll"><table id="header-table"><caption>Header ranking</caption></table></div></section>
+<section id="timeline"><p class="eyebrow">04 / ONE RECORDED BUILD</p><h2>Command timeline</h2><p>This is a command timeline from the first cold build, not a proven critical path or CPU-time measurement. Hover a bar for its output and elapsed time.</p><div class="scroll" id="timeline-chart"></div></section>
+<section id="method"><p class="eyebrow">05 / CONDITIONS AND LIMITS</p><h2>Read the conditions with the numbers</h2><div id="environment"></div><ul id="warnings"></ul><details><summary>Individual measurement records</summary><label>Configuration<select id="configuration"></select></label><div class="scroll"><table id="raw-table"><caption>Raw measurement rows</caption></table></div></details><button id="download" type="button">Download report data</button></section>
+</main><footer class="wrap">BuildScope · Standalone report. No external scripts, fonts, or analytics.</footer>
+<script id="report-data" type="application/json">__DATA__</script><script>__SCRIPT__</script></body></html>

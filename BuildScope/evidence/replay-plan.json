@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "kind": "unity_plan",
+  "revision": "bd70515c0831bb741eb1865e9ed31d321417d735",
+  "batch_size": 8,
+  "hot_fraction": 0.2,
+  "source_count": 107,
+  "groups": [
+    {
+      "name": "buildscope_001",
+      "directory": "src/catch2",
+      "sources": [
+        "src/catch2/catch_approx.cpp",
+        "src/catch2/catch_assertion_result.cpp",
+        "src/catch2/catch_get_random_seed.cpp",
+        "src/catch2/catch_registry_hub.cpp",
+        "src/catch2/catch_tag_alias_autoregistrar.cpp",
+        "src/catch2/catch_test_case_info.cpp",
+        "src/catch2/catch_timer.cpp",
+        "src/catch2/catch_tostring.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_002",
+      "directory": "src/catch2",
+      "sources": [
+        "src/catch2/catch_totals.cpp",
+        "src/catch2/catch_translate_exception.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_003",
+      "directory": "src/catch2/benchmark/detail",
+      "sources": [
+        "src/catch2/benchmark/detail/catch_analyse.cpp",
+        "src/catch2/benchmark/detail/catch_benchmark_function.cpp",
+        "src/catch2/benchmark/detail/catch_run_for_at_least.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_004",
+      "directory": "src/catch2/generators",
+      "sources": [
+        "src/catch2/generators/catch_generator_exception.cpp",
+        "src/catch2/generators/catch_generators.cpp",
+        "src/catch2/generators/catch_generators_random.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_005",
+      "directory": "src/catch2/interfaces",
+      "sources": [
+        "src/catch2/interfaces/catch_interfaces_capture.cpp",
+        "src/catch2/interfaces/catch_interfaces_config.cpp",
+        "src/catch2/interfaces/catch_interfaces_exception.cpp",
+        "src/catch2/interfaces/catch_interfaces_generatortracker.cpp",
+        "src/catch2/interfaces/catch_interfaces_registry_hub.cpp",
+        "src/catch2/interfaces/catch_interfaces_reporter_factory.cpp",
+        "src/catch2/interfaces/catch_interfaces_testcase.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_006",
+      "directory": "src/catch2/internal",
+      "sources": [
+        "src/catch2/internal/catch_case_insensitive_comparisons.cpp",
+        "src/catch2/internal/catch_context.cpp",
+        "src/catch2/internal/catch_debug_console.cpp",
+        "src/catch2/internal/catch_debugger.cpp",
+        "src/catch2/internal/catch_decomposer.cpp",
+        "src/catch2/internal/catch_enforce.cpp",
+        "src/catch2/internal/catch_enum_values_registry.cpp",
+        "src/catch2/internal/catch_errno_guard.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_007",
+      "directory": "src/catch2/internal",
+      "sources": [
+        "src/catch2/internal/catch_fatal_condition_handler.cpp",
+        "src/catch2/internal/catch_floating_point_helpers.cpp",
+        "src/catch2/internal/catch_getenv.cpp",
+        "src/catch2/internal/catch_istream.cpp",
+        "src/catch2/internal/catch_jsonwriter.cpp",
+        "src/catch2/internal/catch_lazy_expr.cpp",
+        "src/catch2/internal/catch_leak_detector.cpp",
+        "src/catch2/internal/catch_list.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_008",
+      "directory": "src/catch2/internal",
+      "sources": [
+        "src/catch2/internal/catch_main.cpp",
+        "src/catch2/internal/catch_message_info.cpp",
+        "src/catch2/internal/catch_output_redirect.cpp",
+        "src/catch2/internal/catch_parse_numbers.cpp",
+        "src/catch2/internal/catch_polyfills.cpp",
+        "src/catch2/internal/catch_random_number_generator.cpp",
+        "src/catch2/internal/catch_random_seed_generation.cpp",
+        "src/catch2/internal/catch_reporter_registry.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_009",
+      "directory": "src/catch2/internal",
+      "sources": [
+        "src/catch2/internal/catch_reporter_spec_parser.cpp",
+        "src/catch2/internal/catch_result_type.cpp",
+        "src/catch2/internal/catch_reusable_string_stream.cpp",
+        "src/catch2/internal/catch_singletons.cpp",
+        "src/catch2/internal/catch_source_line_info.cpp",
+        "src/catch2/internal/catch_startup_exception_registry.cpp",
+        "src/catch2/internal/catch_stdstreams.cpp",
+        "src/catch2/internal/catch_string_manip.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_010",
+      "directory": "src/catch2/internal",
+      "sources": [
+        "src/catch2/internal/catch_stringref.cpp",
+        "src/catch2/internal/catch_tag_alias_registry.cpp",
+        "src/catch2/internal/catch_test_case_info_hasher.cpp",
+        "src/catch2/internal/catch_test_failure_exception.cpp",
+        "src/catch2/internal/catch_test_registry.cpp",
+        "src/catch2/internal/catch_test_spec_parser.cpp",
+        "src/catch2/internal/catch_textflow.cpp",
+        "src/catch2/internal/catch_uncaught_exceptions.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_011",
+      "directory": "src/catch2/internal",
+      "sources": [
+        "src/catch2/internal/catch_wildcard_pattern.cpp",
+        "src/catch2/internal/catch_xmlwriter.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_012",
+      "directory": "src/catch2/matchers",
+      "sources": [
+        "src/catch2/matchers/catch_matchers.cpp",
+        "src/catch2/matchers/catch_matchers_container_properties.cpp",
+        "src/catch2/matchers/catch_matchers_exception.cpp",
+        "src/catch2/matchers/catch_matchers_floating_point.cpp",
+        "src/catch2/matchers/catch_matchers_predicate.cpp",
+        "src/catch2/matchers/catch_matchers_quantifiers.cpp",
+        "src/catch2/matchers/catch_matchers_string.cpp",
+        "src/catch2/matchers/catch_matchers_templated.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_013",
+      "directory": "src/catch2/reporters",
+      "sources": [
+        "src/catch2/reporters/catch_reporter_automake.cpp",
+        "src/catch2/reporters/catch_reporter_common_base.cpp",
+        "src/catch2/reporters/catch_reporter_cumulative_base.cpp",
+        "src/catch2/reporters/catch_reporter_event_listener.cpp",
+        "src/catch2/reporters/catch_reporter_helpers.cpp",
+        "src/catch2/reporters/catch_reporter_json.cpp",
+        "src/catch2/reporters/catch_reporter_multi.cpp",
+        "src/catch2/reporters/catch_reporter_registrars.cpp"
+      ]
+    },
+    {
+      "name": "buildscope_014",
+      "directory": "src/catch2/reporters",
+      "sources": [
+        "src/catch2/reporters/catch_reporter_streaming_base.cpp",
+        "src/catch2/reporters/catch_reporter_teamcity.cpp"
+      ]
+    }
+  ],
+  "standalone": [
+    {
+      "source": "src/catch2/benchmark/catch_chronometer.cpp",
+      "reason": "directory singleton"
+    },
+    {
+      "source": "src/catch2/benchmark/detail/catch_stats.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/catch_config.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/catch_message.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/catch_session.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/catch_test_spec.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/catch_version.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/interfaces/catch_interfaces_reporter.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/internal/catch_assertion_handler.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/internal/catch_clara.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/internal/catch_commandline.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/internal/catch_console_colour.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/internal/catch_exception_translator_registry.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/internal/catch_run_context.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/internal/catch_section.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/internal/catch_test_case_registry_impl.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/internal/catch_test_case_tracker.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/matchers/internal/catch_matchers_impl.cpp",
+      "reason": "directory singleton"
+    },
+    {
+      "source": "src/catch2/reporters/catch_reporter_compact.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/reporters/catch_reporter_console.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/reporters/catch_reporter_junit.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/reporters/catch_reporter_sonarqube.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/reporters/catch_reporter_tap.cpp",
+      "reason": "high churn"
+    },
+    {
+      "source": "src/catch2/reporters/catch_reporter_xml.cpp",
+      "reason": "high churn"
+    }
+  ],
+  "warnings": [
+    "Unity compatibility is unverified until the generated groups compile and tests pass.",
+    "Groups may contain symbol collisions or macro leakage. No speedup is predicted.",
+    "CMake source-specific flags, exclusions, and target membership can change the final grouping."
+  ]
+}
